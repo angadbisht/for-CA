@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bass itna padhlo pass ho jygoo gyee | BCA Computer Architecture (1002)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bgBase: '#0b0f19',
+            bgCard: '#111827',
+            bgElevated: '#161f33',
+            borderSubtle: '#1e293b',
+            accentCyan: '#38bdf8',
+            accentAmber: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0f19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+    }
+
+    /* Diagram SVG Styling */
+    .diagram-box {
+      background-color: #0d1322;
+      border: 1px solid #1e293b;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      overflow-x: auto;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    /* Smooth accordion transition */
+    .topic-body {
+      transition: all 0.25s ease-in-out;
+    }
+
+    /* Print / Save PDF Styling */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #mainContainer {
+        margin-left: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      .topic-card, .unit-section, .exam-card {
+        background: #ffffff !important;
+        color: #111827 !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        margin-bottom: 1rem !important;
+      }
+      .topic-content-collapse {
+        display: block !important;
+      }
+      .diagram-box {
+        background: #f8fafc !important;
+        border: 1px solid #94a3b8 !important;
+      }
+      .diagram-box svg text {
+        fill: #0f172a !important;
+      }
+      .diagram-box svg rect, .diagram-box svg circle, .diagram-box svg polygon, .diagram-box svg path, .diagram-box svg line {
+        stroke: #1e293b !important;
+      }
+      .text-slate-300, .text-slate-400, .text-slate-200 {
+        color: #1e293b !important;
+      }
+      .text-sky-400, .text-amber-400, .text-emerald-400 {
+        color: #0369a1 !important;
+      }
+      .bg-slate-900, .bg-slate-800\/60, .bg-sky-950\/30, .bg-amber-950\/30 {
+        background-color: #f1f5f9 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#0b0f19] text-slate-100 font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-[#0b0f19]/95 backdrop-blur border-b border-[#1e293b] no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Left: Mobile Menu Toggle + Brand Title -->
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" aria-label="Toggle Navigation" class="lg:hidden p-2 rounded-lg bg-[#111827] border border-[#1e293b] text-slate-300 hover:text-sky-400 hover:border-sky-500/50 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider bg-sky-500/15 text-sky-400 border border-sky-500/30 rounded">BCA • Sem 1</span>
+            <span class="px-2 py-0.5 text-[11px] font-mono font-semibold uppercase tracking-wider bg-amber-500/15 text-amber-400 border border-amber-500/30 rounded">Code: 1002</span>
+          </div>
+          <h1 class="text-lg sm:text-xl md:text-2xl font-extrabold tracking-tight text-white mt-0.5">
+            Bass itna padhlo pass ho jygoo gyee
+          </h1>
+        </div>
+      </div>
+
+      <!-- Right: Search + Revision Mode + Print + Deploy Guide -->
+      <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-end">
+        <!-- Search Input -->
+        <div class="relative flex-1 md:w-64 lg:w-72">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="searchInput" type="text" placeholder="Search topic, K-map, DMA, formula..." class="w-full pl-9 pr-8 py-2 text-sm bg-[#111827] border border-[#1e293b] rounded-lg text-slate-100 placeholder-slate-400 focus:outline-none focus:border-sky-400 transition" />
+          <button id="clearSearchBtn" title="Clear search" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs font-mono">✕</button>
+        </div>
+
+        <!-- Revision Mode Toggle -->
+        <button id="revisionModeBtn" class="flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-[#111827] border border-[#1e293b] text-slate-300 hover:border-amber-400/60 hover:text-amber-300 transition whitespace-nowrap" title="Show only Very Important exam topics">
+          <span id="revDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span>Revision Mode</span>
+        </button>
+
+        <!-- Print / PDF -->
+        <button onclick="window.print()" class="hidden sm:flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 hover:bg-sky-500/25 transition whitespace-nowrap" title="Print or Save Notes as PDF">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Save PDF</span>
+        </button>
+
+        <!-- Setup / Deploy Modal Trigger -->
+        <button id="deployModalBtn" class="p-2 rounded-lg bg-[#111827] border border-[#1e293b] text-slate-300 hover:text-sky-400 hover:border-sky-500/50 transition" title="Local Setup & Vercel/GitHub Deployment Guide">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Global Progress Strip -->
+    <div class="bg-[#111827] border-t border-[#1e293b] px-4 sm:px-6 py-2">
+      <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1">
+          <span class="text-xs font-medium text-slate-400 whitespace-nowrap">Syllabus Progress:</span>
+          <div class="w-full max-w-md h-2 bg-[#0b0f19] rounded-full overflow-hidden border border-[#1e293b]">
+            <div id="globalProgressBar" class="h-full bg-sky-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <span id="globalProgressText" class="text-xs font-mono font-semibold text-sky-400 whitespace-nowrap">0% (0/22)</span>
+        </div>
+        <div class="hidden md:flex items-center gap-4 text-xs text-slate-400">
+          <span><strong class="text-amber-400" id="veryImpCount">14</strong> Very Important Topics</span>
+          <button id="resetProgressBtn" class="text-slate-400 hover:text-rose-400 underline transition">Reset Progress</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout Wrapper -->
+  <div class="max-w-[1440px] mx-auto flex relative">
+
+    <!-- Sidebar Navigation (Desktop Fixed / Mobile Drawer) -->
+    <aside id="sidebarDrawer" class="fixed inset-y-0 left-0 z-50 w-72 bg-[#111827] border-r border-[#1e293b] transform -translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-200 ease-in-out overflow-y-auto lg:h-[calc(100vh-105px)] lg:sticky lg:top-[105px] no-print">
+      <div class="p-4">
+        <div class="flex items-center justify-between lg:hidden mb-4 pb-3 border-b border-[#1e293b]">
+          <span class="font-bold text-sm text-sky-400 uppercase tracking-wider">Unit Navigation</span>
+          <button id="closeSidebarBtn" class="p-1.5 rounded-lg bg-[#0b0f19] text-slate-300 hover:text-white">✕</button>
+        </div>
+
+        <!-- Primary View Switcher -->
+        <div class="space-y-1.5 mb-6">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400 px-2 mb-2">Study Modes</p>
+          <button data-tab="syllabus" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+              Complete Syllabus Notes
+            </span>
+            <span class="text-xs font-mono">5 Units</span>
+          </button>
+
+          <button data-tab="exam-vault" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-[#161f33] border border-transparent transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Exam Prep Vault
+            </span>
+            <span class="text-[11px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-mono">IMP</span>
+          </button>
+
+          <button data-tab="practice-quiz" class="nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-[#161f33] border border-transparent transition">
+            <span class="flex items-center gap-2">
+              <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+              MCQ & Numerical Test
+            </span>
+            <span class="text-xs font-mono text-emerald-400">20 Qs</span>
+          </button>
+        </div>
+
+        <!-- Unit & Topic Tree -->
+        <div id="sidebarTreeContainer">
+          <div class="flex items-center justify-between px-2 mb-2">
+            <p class="text-[11px] font-mono uppercase tracking-wider text-slate-400">Unit-wise Index</p>
+            <button id="toggleAllUnitsBtn" class="text-[11px] text-sky-400 hover:underline">Collapse All</button>
+          </div>
+          <nav id="sidebarUnitList" class="space-y-2"></nav>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop for Mobile Drawer -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden no-print"></div>
+
+    <!-- Main Content Area -->
+    <main id="mainContainer" class="flex-1 min-w-0 px-4 sm:px-6 lg:px-8 py-6">
+
+      <!-- Syllabus Source Transparency Banner -->
+      <div class="mb-6 p-4 rounded-xl bg-[#111827] border border-amber-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 no-print">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 p-1.5 rounded-lg bg-amber-500/15 text-amber-400 shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          <div class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <strong class="text-amber-300">Syllabus Source Note:</strong> The external Scribd URL (<code class="font-mono text-xs text-sky-300">scribd.com/.../1068294575</code>) cannot be directly fetched inside an isolated client-side webpage. Therefore, this platform implements the complete, standard university <strong>BCA Semester 1 — Computer Architecture (1002)</strong> syllabus across all 5 core units (Digital Logic, Basic Computer Organization, CPU & Pipelining, Memory Hierarchy, and I/O Organization).
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Tab Bar -->
+      <div class="grid grid-cols-3 gap-2 mb-6 lg:hidden no-print">
+        <button data-tab="syllabus" class="mobile-tab-btn py-2.5 px-2 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 text-center">Syllabus Notes</button>
+        <button data-tab="exam-vault" class="mobile-tab-btn py-2.5 px-2 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] text-center">Exam Vault</button>
+        <button data-tab="practice-quiz" class="mobile-tab-btn py-2.5 px-2 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] text-center">Practice Quiz</button>
+      </div>
+
+      <!-- =========================================================
+           VIEW 1: COMPLETE SYLLABUS STUDY NOTES
+           ========================================================= -->
+      <section id="view-syllabus" class="view-section">
+        <!-- Unit Filter Pills + Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6 no-print">
+          <div id="unitFilterPills" class="flex flex-wrap items-center gap-2">
+            <button data-unit="all" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition">All 5 Units</button>
+            <button data-unit="u1" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition">Unit 1: Digital Logic</button>
+            <button data-unit="u2" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition">Unit 2: Basic Org</button>
+            <button data-unit="u3" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition">Unit 3: CPU & Pipeline</button>
+            <button data-unit="u4" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition">Unit 4: Memory</button>
+            <button data-unit="u5" class="unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition">Unit 5: I/O Org</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="expandAllTopicsBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#1e293b] text-slate-300 hover:text-white transition">Expand All Topics</button>
+            <button id="collapseAllTopicsBtn" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#111827] border border-[#1e293b] text-slate-300 hover:text-white transition">Collapse All</button>
+          </div>
+        </div>
+
+        <!-- Revision Mode Active Banner -->
+        <div id="revisionBanner" class="hidden mb-6 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/40 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-sm text-amber-200">
+            <span class="px-2 py-0.5 text-xs font-bold uppercase bg-amber-500 text-slate-950 rounded">Revision Mode ON</span>
+            <span>Showing only <strong>Very Important</strong> exam topics for high-speed revision.</span>
+          </div>
+          <button id="disableRevisionBannerBtn" class="text-xs font-semibold text-amber-300 underline hover:text-white">Show All Topics</button>
+        </div>
+
+        <!-- Empty Search State -->
+        <div id="noResultsState" class="hidden text-center py-16 px-4 bg-[#111827] border border-[#1e293b] rounded-2xl">
+          <p class="text-lg font-semibold text-slate-200 mb-1">Koi topic nahi mila!</p>
+          <p class="text-sm text-slate-400 mb-4">Try searching for keywords like <span class="font-mono text-sky-400">K-Map</span>, <span class="font-mono text-sky-400">2's complement</span>, <span class="font-mono text-sky-400">Registers</span>, <span class="font-mono text-sky-400">Cache</span>, or <span class="font-mono text-sky-400">DMA</span>.</p>
+          <button id="resetFiltersBtn" class="px-4 py-2 rounded-lg bg-sky-500 text-slate-950 font-semibold text-sm hover:bg-sky-400 transition">Reset Filters</button>
+        </div>
+
+        <!-- Dynamic Units & Topics Container -->
+        <div id="syllabusUnitsContainer" class="space-y-8"></div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 2: EXAM PREPARATION VAULT
+           ========================================================= -->
+      <section id="view-exam-vault" class="view-section hidden space-y-8">
+        <!-- Integrity Notice -->
+        <div class="p-4 rounded-xl bg-[#111827] border border-sky-500/30">
+          <h2 class="text-lg font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">★</span> Exam Preparation Vault — BCA Computer Architecture (1002)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">
+            <strong>Academic Transparency Note:</strong> All questions, formulas, and priorities below are curated strictly from <em>standard university syllabus weightage and core architectural concepts</em> rather than claiming unverified previous-year exam papers. Master these to score high in any university paper!
+          </p>
+        </div>
+
+        <!-- Quick Formula & Key Equations Sheet -->
+        <div class="exam-card bg-[#111827] border border-[#1e293b] rounded-2xl p-5 sm:p-6">
+          <h3 class="text-base sm:text-lg font-bold text-sky-400 mb-4 flex items-center gap-2">
+            <span>📐</span> Master Formula & Rule Sheet (Exam Hall Ready)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">1. 1's & 2's Complement</p>
+              <p class="font-mono text-sm text-slate-200">1's Complement = (2ⁿ - 1) - N (Invert all bits)</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">2's Complement = 1's Complement + 1</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">2. De Morgan's Laws</p>
+              <p class="font-mono text-sm text-slate-200">(A · B)' = A' + B'</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">(A + B)' = A' · B'</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">3. Full Adder Equations</p>
+              <p class="font-mono text-sm text-slate-200">Sum (S) = A ⊕ B ⊕ Cin</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">Carry (Cout) = AB + Cin(A ⊕ B)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">4. Multiplexer Select Lines</p>
+              <p class="font-mono text-sm text-slate-200">Inputs = 2ⁿ &nbsp;⇒&nbsp; Select Lines = n</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">e.g., 8:1 MUX needs 3 select lines (2³ = 8)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">5. Pipeline Speedup (S)</p>
+              <p class="font-mono text-sm text-slate-200">Non-Pipeline Time = n × k × tp</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">Pipeline Time = (k + n - 1) × tp | S = (n·k)/(k+n-1)</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">6. Memory Capacity & Address Lines</p>
+              <p class="font-mono text-sm text-slate-200">Capacity = 2ᵃ × d bits (a = address, d = data lines)</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">Chips Needed = Desired Capacity / Available Chip Size</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">7. Cache Average Access Time (Tavg)</p>
+              <p class="font-mono text-sm text-slate-200">Simultaneous: Tavg = h·Tc + (1 - h)·Tm</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">Hierarchical: Tavg = Tc + (1 - h)·Tm</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0b0f19] border border-[#1e293b]">
+              <p class="text-xs font-mono text-amber-400 uppercase mb-1">8. Effective Address (EA)</p>
+              <p class="font-mono text-sm text-slate-200">Relative: EA = PC + Address Field</p>
+              <p class="font-mono text-sm text-sky-300 mt-1">Indexed: EA = Index Register (XR) + Address Field</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expected Long & Short Answer Questions -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Short Answer Questions -->
+          <div class="exam-card bg-[#111827] border border-[#1e293b] rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-amber-400 mb-4">✍️ Expected Short-Answer Questions (2–5 Marks)</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q1. Why are NAND and NOR called Universal Gates?</strong>
+                <span class="text-xs text-slate-400">Key Point: Any basic gate (AND, OR, NOT) or any Boolean function can be implemented using only NAND gates or only NOR gates.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q2. Differentiate between Von Neumann and Harvard Architecture.</strong>
+                <span class="text-xs text-slate-400">Key Point: Single shared memory & bus for instructions/data (Von Neumann bottleneck) vs. separate instruction & data memories/buses (Harvard).</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q3. What is the role of Program Counter (PC) and Instruction Register (IR)?</strong>
+                <span class="text-xs text-slate-400">Key Point: PC holds the memory address of the <em>next</em> instruction to be fetched; IR holds the <em>current</em> instruction code being decoded/executed.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q4. Distinguish between Hardwired Control and Microprogrammed Control.</strong>
+                <span class="text-xs text-slate-400">Key Point: Hardwired uses fixed logic gates/decoders (fast, inflexible, used in RISC); Microprogrammed uses control memory storing microinstructions (flexible, slower, used in CISC).</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q5. What is Locality of Reference? How does Cache Memory use it?</strong>
+                <span class="text-xs text-slate-400">Key Point: Temporal locality (recently accessed data will be reused soon) and Spatial locality (nearby memory addresses will be accessed soon).</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q6. Define Cycle Stealing in DMA.</strong>
+                <span class="text-xs text-slate-400">Key Point: DMA controller temporarily takes control of the system bus for one memory cycle to transfer a word, delaying CPU bus access without halting the CPU completely.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Long Answer Questions -->
+          <div class="exam-card bg-[#111827] border border-[#1e293b] rounded-2xl p-5 sm:p-6">
+            <h3 class="text-base sm:text-lg font-bold text-sky-400 mb-4">📝 Expected Long-Answer Questions (10–15 Marks)</h3>
+            <ul class="space-y-3 text-sm text-slate-300">
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q1. Simplify a 4-variable Boolean function using K-Map and realize it using basic/NAND gates.</strong>
+                <span class="text-xs text-slate-400">Must include: Gray code ordering (00, 01, 11, 10), Octet/Quad/Pair grouping, minimal SOP expression, and gate diagram.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q2. Explain the 16-bit Common Bus System for Basic Computer with a neat diagram.</strong>
+                <span class="text-xs text-slate-400">Must include: Registers (AR, PC, DR, AC, IR, TR, INPR, OUTR), three selection lines (S2, S1, S0), and MUX bus transfer mechanism.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q3. Explain various Addressing Modes with numerical examples.</strong>
+                <span class="text-xs text-slate-400">Must include: Implied, Immediate, Direct, Indirect, Register, Register Indirect, Relative, and Indexed addressing modes with Effective Address (EA) calculation.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q4. What is Instruction Pipelining? Explain 4-stage pipeline and pipeline hazards.</strong>
+                <span class="text-xs text-slate-400">Must include: FI, DA, FO, EX stages, space-time timing diagram, speedup formula, and Structural, Data, and Control hazards.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q5. Explain Cache Memory Mapping Techniques (Direct, Associative, Set-Associative) with diagrams.</strong>
+                <span class="text-xs text-slate-400">Must include: Address division (Tag, Index/Set, Block Offset), hardware working, pros/cons, and hit-ratio numerical.</span>
+              </li>
+              <li class="p-3 rounded-lg bg-[#0b0f19] border border-[#1e293b]">
+                <strong class="text-white block">Q6. Explain Direct Memory Access (DMA) Controller with block diagram and transfer modes.</strong>
+                <span class="text-xs text-slate-400">Must include: BR, BG signals, Address/Word Count/Control registers, Burst mode vs. Cycle Stealing.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Last-Minute Revision Checklist -->
+        <div class="exam-card bg-[#111827] border border-[#1e293b] rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base sm:text-lg font-bold text-emerald-400">✅ Last-Minute Exam Night Checklist</h3>
+            <span id="checklistProgress" class="text-xs font-mono text-emerald-300">0/8 Done</span>
+          </div>
+          <div id="lastMinuteChecklist" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           VIEW 3: INTERACTIVE PRACTICE QUIZ & NUMERICALS
+           ========================================================= -->
+      <section id="view-practice-quiz" class="view-section hidden space-y-6">
+        <div class="bg-[#111827] border border-[#1e293b] rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-white">🎯 BCA Computer Architecture (1002) — Practice Test</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-1">20 Syllabus-Aligned MCQs & Numericals covering Units 1 to 5. Select your answers and submit to view detailed explanations.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="submitQuizBtn" class="px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 font-bold text-sm hover:bg-emerald-400 transition">Submit Test</button>
+            <button id="resetQuizBtn" class="px-4 py-2 rounded-lg bg-[#0b0f19] border border-[#1e293b] text-slate-300 font-semibold text-sm hover:text-white transition">Reset</button>
+          </div>
+        </div>
+
+        <!-- Score Result Card (Hidden until submitted) -->
+        <div id="quizScoreCard" class="hidden p-5 rounded-2xl bg-sky-950/40 border border-sky-500/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <p class="text-xs font-mono uppercase tracking-wider text-sky-400">Test Evaluation Complete</p>
+            <h3 id="quizScoreTitle" class="text-2xl font-extrabold text-white mt-0.5">You scored 0 / 20 (0%)</h3>
+            <p id="quizScoreFeedback" class="text-sm text-slate-300 mt-1"></p>
+          </div>
+          <button onclick="document.getElementById('quizQuestionsList').scrollIntoView({behavior:'smooth'})" class="px-4 py-2 rounded-lg bg-sky-500 text-slate-950 font-semibold text-sm">Review Explanations ↓</button>
+        </div>
+
+        <!-- Questions Container -->
+        <div id="quizQuestionsList" class="space-y-5"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Local Setup & Deployment Modal -->
+  <div id="deployModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 no-print">
+    <div class="bg-[#111827] border border-[#1e293b] rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 border-b border-[#1e293b]">
+        <h3 class="text-lg font-bold text-white">🚀 Run Locally & Deploy Guide (GitHub Pages / Vercel)</h3>
+        <button id="closeDeployModalBtn" class="p-1.5 rounded-lg bg-[#0b0f19] text-slate-300 hover:text-white">✕</button>
+      </div>
+      <div class="space-y-4 mt-4 text-sm text-slate-300 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-sky-400 mb-1">1. Run Locally on Any Computer</h4>
+          <p>Save this complete file as <code class="font-mono text-amber-300 bg-[#0b0f19] px-1.5 py-0.5 rounded">index.html</code>. Double-click the file to open it directly in Chrome, Edge, Safari, or Firefox—zero backend, zero npm install, and zero API keys required.</p>
+        </div>
+        <div>
+          <h4 class="font-bold text-sky-400 mb-1">2. Deploy Free on GitHub Pages</h4>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300">
+            <li>Create a new GitHub repository (e.g., <code class="font-mono text-xs text-sky-300">bca-computer-architecture</code>).</li>
+            <li>Upload <code class="font-mono text-xs text-sky-300">index.html</code> to the root of the repository.</li>
+            <li>Go to <strong>Settings → Pages → Build and deployment</strong>, select <strong>Deploy from a branch</strong> (<code class="font-mono text-xs">main</code> / <code class="font-mono text-xs">/(root)</code>), and click <strong>Save</strong>.</li>
+            <li>Your live study site will be ready at <code class="font-mono text-xs text-emerald-300">https://&lt;username&gt;.github.io/bca-computer-architecture/</code>.</li>
+          </ol>
+        </div>
+        <div>
+          <h4 class="font-bold text-sky-400 mb-1">3. Deploy Free on Vercel</h4>
+          <ol class="list-decimal list-inside space-y-1 text-slate-300">
+            <li>Push your folder containing <code class="font-mono text-xs text-sky-300">index.html</code> to GitHub, or install Vercel CLI (<code class="font-mono text-xs">npm i -g vercel</code>).</li>
+            <li>Import the repo on <a href="https://vercel.com" target="_blank" rel="noopener" class="text-sky-400 underline">vercel.com</a> (Framework Preset: <strong>Other</strong>) and click <strong>Deploy</strong>.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMPLETE SYLLABUS DATA, SVG DIAGRAMS & APPLICATION ENGINE
+       ========================================================= -->
+  <script>
+    // ===========================================================
+    // 1. INLINE SVG EDUCATIONAL DIAGRAMS (CRISP & RESPONSIVE)
+    // ===========================================================
+    const DIAGRAMS = {
+      logicGates: `
+        <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: #e2e8f0; font-weight: 600; }
+            .sub { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #38bdf8; }
+            .wire { stroke: #94a3b8; stroke-width: 2; fill: none; }
+            .gate { stroke: #38bdf8; stroke-width: 2.2; fill: #111827; }
+            .gate-u { stroke: #f59e0b; stroke-width: 2.2; fill: #111827; }
+          </style>
+          <!-- AND Gate -->
+          <line x1="20" y1="35" x2="50" y2="35" class="wire"/><line x1="20" y1="65" x2="50" y2="65" class="wire"/>
+          <path d="M50,25 L75,25 A25,25 0 0,1 75,75 L50,75 Z" class="gate"/>
+          <line x1="100" y1="50" x2="130" y2="50" class="wire"/>
+          <text x="52" y="95" class="lbl">AND (A·B)</text>
+
+          <!-- OR Gate -->
+          <line x1="170" y1="35" x2="205" y2="35" class="wire"/><line x1="170" y1="65" x2="205" y2="65" class="wire"/>
+          <path d="M198,25 Q212,50 198,75 Q232,75 250,50 Q232,25 198,25 Z" class="gate"/>
+          <line x1="250" y1="50" x2="280" y2="50" class="wire"/>
+          <text x="195" y="95" class="lbl">OR (A+B)</text>
+
+          <!-- NOT Gate -->
+          <line x1="320" y1="50" x2="350" y2="50" class="wire"/>
+          <polygon points="350,30 350,70 385,50" class="gate"/>
+          <circle cx="390" cy="50" r="5" class="gate"/>
+          <line x1="395" y1="50" x2="425" y2="50" class="wire"/>
+          <text x="345" y="95" class="lbl">NOT (A')</text>
+
+          <!-- NAND Gate (Universal) -->
+          <line x1="475" y1="35" x2="505" y2="35" class="wire"/><line x1="475" y1="65" x2="505" y2="65" class="wire"/>
+          <path d="M505,25 L530,25 A25,25 0 0,1 530,75 L505,75 Z" class="gate-u"/>
+          <circle cx="560" cy="50" r="5" class="gate-u"/>
+          <line x1="565" y1="50" x2="595" y2="50" class="wire"/>
+          <text x="495" y="95" class="lbl" style="fill:#fbbf24">NAND (Universal)</text>
+
+          <!-- NOR Gate (Universal) -->
+          <line x1="60" y1="145" x2="95" y2="145" class="wire"/><line x1="60" y1="175" x2="95" y2="175" class="wire"/>
+          <path d="M88,135 Q102,160 88,185 Q122,185 140,160 Q122,135 88,135 Z" class="gate-u"/>
+          <circle cx="145" cy="160" r="5" class="gate-u"/>
+          <line x1="150" y1="160" x2="180" y2="160" class="wire"/>
+          <text x="72" y="203" class="lbl" style="fill:#fbbf24">NOR (Universal)</text>
+
+          <!-- XOR Gate -->
+          <line x1="250" y1="145" x2="285" y2="145" class="wire"/><line x1="250" y1="175" x2="285" y2="175" class="wire"/>
+          <path d="M276,135 Q290,160 276,185" class="gate"/>
+          <path d="M284,135 Q298,160 284,185 Q318,185 336,160 Q318,135 284,135 Z" class="gate"/>
+          <line x1="336" y1="160" x2="366" y2="160" class="wire"/>
+          <text x="275" y="203" class="lbl">XOR (A⊕B)</text>
+
+          <!-- XNOR Gate -->
+          <line x1="440" y1="145" x2="475" y2="145" class="wire"/><line x1="440" y1="175" x2="475" y2="175" class="wire"/>
+          <path d="M466,135 Q480,160 466,185" class="gate"/>
+          <path d="M474,135 Q488,160 474,185 Q508,185 526,160 Q508,135 474,135 Z" class="gate"/>
+          <circle cx="531" cy="160" r="5" class="gate"/>
+          <line x1="536" y1="160" x2="566" y2="160" class="wire"/>
+          <text x="462" y="203" class="lbl">XNOR (A⊙B)</text>
+        </svg>
+      `,
+      kMapDiagram: `
+        <svg viewBox="0 0 640 230" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .km-txt { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: #e2e8f0; }
+            .km-idx { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #64748b; }
+            .km-one { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; fill: #38bdf8; }
+          </style>
+          <!-- Grid Labels -->
+          <text x="45" y="45" class="km-txt" style="fill:#f59e0b">AB \\ CD</text>
+          <line x1="35" y1="25" x2="105" y2="60" stroke="#475569" stroke-width="1.5"/>
+          <text x="128" y="48" class="km-txt">00</text>
+          <text x="188" y="48" class="km-txt">01</text>
+          <text x="248" y="48" class="km-txt" style="fill:#38bdf8">11</text>
+          <text x="308" y="48" class="km-txt">10</text>
+
+          <text x="72" y="85" class="km-txt">00</text>
+          <text x="72" y="125" class="km-txt">01</text>
+          <text x="72" y="165" class="km-txt" style="fill:#38bdf8">11</text>
+          <text x="72" y="205" class="km-txt">10</text>
+
+          <!-- 4x4 Grid -->
+          <rect x="105" y="60" width="240" height="160" fill="#111827" stroke="#38bdf8" stroke-width="1.8"/>
+          <line x1="165" y1="60" x2="165" y2="220" stroke="#334155"/><line x1="225" y1="60" x2="225" y2="220" stroke="#334155"/><line x1="285" y1="60" x2="285" y2="220" stroke="#334155"/>
+          <line x1="105" y1="100" x2="345" y2="100" stroke="#334155"/><line x1="105" y1="140" x2="345" y2="140" stroke="#334155"/><line x1="105" y1="180" x2="345" y2="180" stroke="#334155"/>
+
+          <!-- Minterm numbers & Values -->
+          <text x="110" y="73" class="km-idx">m0</text><text x="130" y="87" class="km-one">1</text>
+          <text x="170" y="73" class="km-idx">m1</text><text x="190" y="87" class="km-one">1</text>
+          <text x="230" y="73" class="km-idx">m3</text><text x="250" y="87" class="km-txt">0</text>
+          <text x="290" y="73" class="km-idx">m2</text><text x="310" y="87" class="km-txt">0</text>
+
+          <text x="110" y="113" class="km-idx">m4</text><text x="130" y="127" class="km-one">1</text>
+          <text x="170" y="113" class="km-idx">m5</text><text x="190" y="127" class="km-one">1</text>
+          <text x="230" y="113" class="km-idx">m7</text><text x="250" y="127" class="km-txt">0</text>
+          <text x="290" y="113" class="km-idx">m6</text><text x="310" y="127" class="km-txt">0</text>
+
+          <text x="110" y="153" class="km-idx">m12</text><text x="130" y="167" class="km-txt">0</text>
+          <text x="170" y="153" class="km-idx">m13</text><text x="190" y="167" class="km-txt">0</text>
+          <text x="230" y="153" class="km-idx">m15</text><text x="250" y="167" class="km-one" style="fill:#f59e0b">1</text>
+          <text x="290" y="153" class="km-idx">m14</text><text x="310" y="167" class="km-one" style="fill:#f59e0b">1</text>
+
+          <text x="110" y="193" class="km-idx">m8</text><text x="130" y="207" class="km-txt">0</text>
+          <text x="170" y="193" class="km-idx">m9</text><text x="190" y="207" class="km-txt">0</text>
+          <text x="230" y="193" class="km-idx">m11</text><text x="250" y="207" class="km-txt">0</text>
+          <text x="290" y="193" class="km-idx">m10</text><text x="310" y="207" class="km-txt">0</text>
+
+          <!-- Grouping Loops -->
+          <rect x="112" y="65" width="106" height="70" rx="12" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="4 2"/>
+          <rect x="232" y="145" width="106" height="30" rx="10" fill="none" stroke="#f59e0b" stroke-width="2.2"/>
+
+          <!-- Explanation Box -->
+          <rect x="370" y="60" width="250" height="160" rx="10" fill="#111827" stroke="#1e293b"/>
+          <text x="385" y="85" class="km-txt" style="fill:#38bdf8; font-weight:700">Gray Code Sequence:</text>
+          <text x="385" y="105" class="km-txt">00 → 01 → 11 → 10</text>
+          <text x="385" y="132" class="km-txt" style="fill:#38bdf8">Quad (m0,m1,m4,m5):</text>
+          <text x="385" y="150" class="km-txt">Term = A' · C'</text>
+          <text x="385" y="177" class="km-txt" style="fill:#f59e0b">Pair (m15,m14):</text>
+          <text x="385" y="195" class="km-txt">Term = A · B · C</text>
+        </svg>
+      `,
+      fullAdder: `
+        <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .fa-t { font-family: 'JetBrains Mono', monospace; font-size: 12px; fill: #e2e8f0; }
+            .fa-w { stroke: #94a3b8; stroke-width: 1.8; fill: none; }
+            .fa-g { stroke: #38bdf8; stroke-width: 2; fill: #111827; }
+          </style>
+          <!-- Inputs -->
+          <text x="20" y="45" class="fa-t">A</text><line x1="35" y1="40" x2="110" y2="40" class="fa-w"/>
+          <text x="20" y="75" class="fa-t">B</text><line x1="35" y1="70" x2="110" y2="70" class="fa-w"/>
+          <text x="20" y="140" class="fa-t" style="fill:#f59e0b">Cin</text><line x1="48" y1="135" x2="270" y2="135" class="fa-w"/>
+
+          <!-- XOR 1 -->
+          <path d="M105,30 Q118,55 105,80" class="fa-g"/>
+          <path d="M112,30 Q125,55 112,80 Q145,80 162,55 Q145,30 112,30 Z" class="fa-g"/>
+          <line x1="162" y1="55" x2="270" y2="55" class="fa-w"/>
+          <text x="175" y="47" class="fa-t" style="font-size:10px; fill:#38bdf8">A⊕B</text>
+
+          <!-- XOR 2 (Sum) -->
+          <path d="M265,45 Q278,70 265,95" class="fa-g"/>
+          <path d="M272,45 Q285,70 272,95 Q305,95 322,70 Q305,45 272,45 Z" class="fa-g"/>
+          <line x1="230" y1="135" x2="230" y2="85" class="fa-w"/><line x1="230" y1="85" x2="270" y2="85" class="fa-w"/>
+          <line x1="322" y1="70" x2="540" y2="70" class="fa-w"/>
+          <text x="550" y="74" class="fa-t" style="fill:#38bdf8; font-weight:700">SUM = A⊕B⊕Cin</text>
+
+          <!-- AND 1 -->
+          <line x1="200" y1="55" x2="200" y2="112" class="fa-w"/><line x1="200" y1="112" x2="270" y2="112" class="fa-w"/>
+          <path d="M270,105 L292,105 A18,18 0 0,1 292,141 L270,141 Z" class="fa-g"/>
+          <line x1="310" y1="123" x2="410" y2="123" class="fa-w"/>
+
+          <!-- AND 2 -->
+          <line x1="70" y1="40" x2="70" y2="162" class="fa-w"/><line x1="70" y1="162" x2="270" y2="162" class="fa-w"/>
+          <line x1="90" y1="70" x2="90" y2="182" class="fa-w"/><line x1="90" y1="182" x2="270" y2="182" class="fa-w"/>
+          <path d="M270,155 L292,155 A18,18 0 0,1 292,191 L270,191 Z" class="fa-g"/>
+          <line x1="310" y1="173" x2="410" y2="173" class="fa-w"/>
+
+          <!-- OR Gate (Carry) -->
+          <path d="M405,118 Q418,148 405,178 Q442,178 460,148 Q442,118 405,118 Z" class="fa-g" style="stroke:#f59e0b"/>
+          <line x1="460" y1="148" x2="540" y2="148" class="fa-w"/>
+          <text x="550" y="152" class="fa-t" style="fill:#f59e0b; font-weight:700">Cout (Carry)</text>
+        </svg>
+      `,
+      vonNeumann: `
+        <svg viewBox="0 0 660 230" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .vn-box { fill: #111827; stroke: #38bdf8; stroke-width: 2; rx: 8; }
+            .vn-sub { fill: #0b0f19; stroke: #475569; stroke-width: 1.5; rx: 6; }
+            .vn-t { font-family: 'Inter', sans-serif; font-size: 13px; fill: #f8fafc; font-weight: 700; }
+            .vn-s { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #94a3b8; }
+          </style>
+          <!-- Input -->
+          <rect x="20" y="80" width="110" height="70" class="vn-box" style="stroke:#10b981"/>
+          <text x="43" y="112" class="vn-t">INPUT</text>
+          <text x="36" y="130" class="vn-s">Keyboard/IO</text>
+
+          <!-- CPU Container -->
+          <rect x="180" y="20" width="290" height="190" class="vn-box"/>
+          <text x="245" y="44" class="vn-t" style="fill:#38bdf8">CENTRAL PROCESSING UNIT</text>
+
+          <!-- Control Unit -->
+          <rect x="200" y="58" width="115" height="65" class="vn-sub"/>
+          <text x="215" y="85" class="vn-t" style="font-size:12px">Control Unit</text>
+          <text x="214" y="103" class="vn-s">(PC, IR, Timing)</text>
+
+          <!-- ALU -->
+          <rect x="335" y="58" width="115" height="65" class="vn-sub"/>
+          <text x="378" y="85" class="vn-t" style="font-size:12px">ALU</text>
+          <text x="348" y="103" class="vn-s">(Add, Sub, Logic)</text>
+
+          <!-- Registers -->
+          <rect x="200" y="138" width="250" height="55" class="vn-sub" style="stroke:#f59e0b"/>
+          <text x="260" y="162" class="vn-t" style="font-size:12px; fill:#fbbf24">CPU Registers (AC, DR, AR)</text>
+          <text x="242" y="179" class="vn-s">High-speed temporary storage</text>
+
+          <!-- Main Memory -->
+          <rect x="520" y="25" width="120" height="80" class="vn-box" style="stroke:#f59e0b"/>
+          <text x="548" y="60" class="vn-t">MEMORY</text>
+          <text x="532" y="78" class="vn-s">Program + Data</text>
+
+          <!-- Output -->
+          <rect x="520" y="130" width="120" height="75" class="vn-box" style="stroke:#10b981"/>
+          <text x="548" y="165" class="vn-t">OUTPUT</text>
+          <text x="540" y="183" class="vn-s">Display/Print</text>
+
+          <!-- Arrows -->
+          <line x1="130" y1="115" x2="180" y2="115" stroke="#10b981" stroke-width="2"/>
+          <polygon points="180,115 172,110 172,120" fill="#10b981"/>
+
+          <line x1="470" y1="65" x2="520" y2="65" stroke="#f59e0b" stroke-width="2"/>
+          <polygon points="520,65 512,60 512,70" fill="#f59e0b"/>
+          <polygon points="470,65 478,60 478,70" fill="#f59e0b"/>
+
+          <line x1="470" y1="167" x2="520" y2="167" stroke="#10b981" stroke-width="2"/>
+          <polygon points="520,167 512,162 512,172" fill="#10b981"/>
+        </svg>
+      `,
+      commonBus: `
+        <svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .cb-r { fill: #111827; stroke: #38bdf8; stroke-width: 1.8; rx: 6; }
+            .cb-t { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #f1f5f9; font-weight: 600; }
+          </style>
+          <!-- Top Bus Line -->
+          <rect x="30" y="15" width="600" height="14" rx="4" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.5"/>
+          <text x="235" y="26" class="cb-t" style="fill:#38bdf8">16-BIT COMMON BUS SYSTEM (S2 S1 S0)</text>
+
+          <!-- Registers -->
+          <rect x="35" y="65" width="75" height="45" class="cb-r"/><text x="53" y="92" class="cb-t">AR (1)</text>
+          <rect x="125" y="65" width="75" height="45" class="cb-r"/><text x="143" y="92" class="cb-t">PC (2)</text>
+          <rect x="215" y="65" width="75" height="45" class="cb-r"/><text x="233" y="92" class="cb-t">DR (3)</text>
+          <rect x="305" y="65" width="75" height="45" class="cb-r" style="stroke:#f59e0b"/><text x="323" y="92" class="cb-t" style="fill:#fbbf24">AC (4)</text>
+          <rect x="395" y="65" width="75" height="45" class="cb-r"/><text x="413" y="92" class="cb-t">IR (5)</text>
+          <rect x="485" y="65" width="75" height="45" class="cb-r"/><text x="503" y="92" class="cb-t">TR (6)</text>
+          <rect x="575" y="65" width="65" height="45" class="cb-r" style="stroke:#10b981"/><text x="583" y="92" class="cb-t" style="fill:#34d399">MEM(7)</text>
+
+          <!-- Bus Connections -->
+          <line x1="72" y1="29" x2="72" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="162" y1="29" x2="162" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="252" y1="29" x2="252" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="342" y1="29" x2="342" y2="65" stroke="#f59e0b" stroke-width="1.5"/>
+          <line x1="432" y1="29" x2="432" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="522" y1="29" x2="522" y2="65" stroke="#94a3b8" stroke-width="1.5"/>
+          <line x1="607" y1="29" x2="607" y2="65" stroke="#10b981" stroke-width="1.5"/>
+
+          <!-- Bottom Multiplexer -->
+          <polygon points="100,155 560,155 510,195 150,195" fill="#161f33" stroke="#f59e0b" stroke-width="2"/>
+          <text x="235" y="180" class="cb-t" style="fill:#fbbf24">8 × 1 MULTIPLEXERS (16 Units)</text>
+          <line x1="72" y1="110" x2="130" y2="155" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="162" y1="110" x2="190" y2="155" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="252" y1="110" x2="260" y2="155" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="342" y1="110" x2="342" y2="155" stroke="#f59e0b"/>
+          <line x1="432" y1="110" x2="420" y2="155" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="522" y1="110" x2="490" y2="155" stroke="#64748b" stroke-dasharray="3 2"/>
+          <line x1="607" y1="110" x2="540" y2="155" stroke="#10b981"/>
+        </svg>
+      `,
+      instructionCycle: `
+        <svg viewBox="0 0 660 150" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .ic-b { fill: #111827; stroke: #38bdf8; stroke-width: 2; rx: 8; }
+            .ic-t { font-family: 'Inter', sans-serif; font-size: 12px; fill: #f8fafc; font-weight: 700; }
+            .ic-s { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #94a3b8; }
+          </style>
+          <rect x="15" y="35" width="135" height="65" class="ic-b"/>
+          <text x="45" y="62" class="ic-t">1. FETCH (T0-T1)</text>
+          <text x="27" y="80" class="ic-s">AR←PC, IR←M[AR]</text>
+
+          <line x1="150" y1="67" x2="180" y2="67" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="180,67 172,62 172,72" fill="#38bdf8"/>
+
+          <rect x="180" y="35" width="135" height="65" class="ic-b"/>
+          <text x="205" y="62" class="ic-t">2. DECODE (T2)</text>
+          <text x="195" y="80" class="ic-s">Opcode IR(12-14)</text>
+
+          <line x1="315" y1="67" x2="345" y2="67" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="345,67 337,62 337,72" fill="#38bdf8"/>
+
+          <rect x="345" y="35" width="140" height="65" class="ic-b" style="stroke:#f59e0b"/>
+          <text x="362" y="62" class="ic-t" style="fill:#fbbf24">3. INDIRECT (T3)</text>
+          <text x="360" y="80" class="ic-s">If I=1: AR←M[AR]</text>
+
+          <line x1="485" y1="67" x2="515" y2="67" stroke="#f59e0b" stroke-width="2"/>
+          <polygon points="515,67 507,62 507,72" fill="#f59e0b"/>
+
+          <rect x="515" y="35" width="130" height="65" class="ic-b" style="stroke:#10b981"/>
+          <text x="532" y="62" class="ic-t" style="fill:#34d399">4. EXECUTE (T4+)</text>
+          <text x="530" y="80" class="ic-s">ALU / Mem Op, SC←0</text>
+
+          <!-- Feedback loop -->
+          <path d="M580,100 L580,130 L82,130 L82,100" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <polygon points="82,100 77,108 87,108" fill="#64748b"/>
+          <text x="275" y="124" class="ic-s">Next Instruction Cycle</text>
+        </svg>
+      `,
+      pipelineDiagram: `
+        <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .pl-t { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #e2e8f0; }
+            .pl-c { fill: #161f33; stroke: #38bdf8; stroke-width: 1.5; }
+            .pl-h { fill: #38bdf8; fill-opacity: 0.2; stroke: #38bdf8; stroke-width: 1.5; }
+          </style>
+          <text x="20" y="28" class="pl-t" style="fill:#f59e0b; font-weight:700">4-Stage Instruction Pipeline (FI, DA, FO, EX)</text>
+          <!-- Clock Headers -->
+          <text x="115" y="52" class="pl-t">Clk 1</text><text x="180" y="52" class="pl-t">Clk 2</text>
+          <text x="245" y="52" class="pl-t">Clk 3</text><text x="310" y="52" class="pl-t">Clk 4</text>
+          <text x="375" y="52" class="pl-t">Clk 5</text><text x="440" y="52" class="pl-t">Clk 6</text>
+          <text x="505" y="52" class="pl-t">Clk 7</text>
+
+          <!-- Inst 1 -->
+          <text x="25" y="80" class="pl-t">Inst 1</text>
+          <rect x="105" y="62" width="60" height="25" class="pl-h"/><text x="127" y="79" class="pl-t">FI</text>
+          <rect x="170" y="62" width="60" height="25" class="pl-c"/><text x="192" y="79" class="pl-t">DA</text>
+          <rect x="235" y="62" width="60" height="25" class="pl-c"/><text x="257" y="79" class="pl-t">FO</text>
+          <rect x="300" y="62" width="60" height="25" class="pl-h" style="stroke:#10b981; fill:#10b981"/><text x="322" y="79" class="pl-t">EX</text>
+
+          <!-- Inst 2 -->
+          <text x="25" y="112" class="pl-t">Inst 2</text>
+          <rect x="170" y="94" width="60" height="25" class="pl-h"/><text x="192" y="111" class="pl-t">FI</text>
+          <rect x="235" y="94" width="60" height="25" class="pl-c"/><text x="257" y="111" class="pl-t">DA</text>
+          <rect x="300" y="94" width="60" height="25" class="pl-c"/><text x="322" y="111" class="pl-t">FO</text>
+          <rect x="365" y="94" width="60" height="25" class="pl-h" style="stroke:#10b981; fill:#10b981"/><text x="387" y="111" class="pl-t">EX</text>
+
+          <!-- Inst 3 -->
+          <text x="25" y="144" class="pl-t">Inst 3</text>
+          <rect x="235" y="126" width="60" height="25" class="pl-h"/><text x="257" y="143" class="pl-t">FI</text>
+          <rect x="300" y="126" width="60" height="25" class="pl-c"/><text x="322" y="143" class="pl-t">DA</text>
+          <rect x="365" y="126" width="60" height="25" class="pl-c"/><text x="387" y="143" class="pl-t">FO</text>
+          <rect x="430" y="126" width="60" height="25" class="pl-h" style="stroke:#10b981; fill:#10b981"/><text x="452" y="143" class="pl-t">EX</text>
+
+          <!-- Inst 4 -->
+          <text x="25" y="176" class="pl-t">Inst 4</text>
+          <rect x="300" y="158" width="60" height="25" class="pl-h"/><text x="322" y="175" class="pl-t">FI</text>
+          <rect x="365" y="158" width="60" height="25" class="pl-c"/><text x="387" y="175" class="pl-t">DA</text>
+          <rect x="430" y="158" width="60" height="25" class="pl-c"/><text x="452" y="175" class="pl-t">FO</text>
+          <rect x="495" y="158" width="60" height="25" class="pl-h" style="stroke:#10b981; fill:#10b981"/><text x="517" y="175" class="pl-t">EX</text>
+        </svg>
+      `,
+      memoryHierarchy: `
+        <svg viewBox="0 0 650 220" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .mh-t { font-family: 'Inter', sans-serif; font-size: 12px; fill: #f8fafc; font-weight: 700; }
+            .mh-s { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #94a3b8; }
+          </style>
+          <!-- Pyramid Levels -->
+          <polygon points="325,20 265,65 385,65" fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-width="2"/>
+          <text x="295" y="55" class="mh-t" style="fill:#fbbf24">Registers</text>
+
+          <polygon points="265,65 215,110 435,110 385,65" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+          <text x="282" y="93" class="mh-t" style="fill:#38bdf8">Cache Memory</text>
+
+          <polygon points="215,110 165,155 485,155 435,110" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+          <text x="268" y="138" class="mh-t" style="fill:#34d399">Main Memory (RAM)</text>
+
+          <polygon points="165,155 115,200 535,200 485,155" fill="#6366f1" fill-opacity="0.2" stroke="#818cf8" stroke-width="2"/>
+          <text x="242" y="183" class="mh-t" style="fill:#a5b4fc">Secondary Storage (SSD/HDD)</text>
+
+          <!-- Left & Right Arrows -->
+          <line x1="75" y1="190" x2="75" y2="30" stroke="#38bdf8" stroke-width="2"/>
+          <polygon points="75,25 70,35 80,35" fill="#38bdf8"/>
+          <text x="15" y="95" class="mh-s" style="fill:#38bdf8">Speed ↑</text>
+          <text x="15" y="112" class="mh-s" style="fill:#38bdf8">Cost/Bit ↑</text>
+
+          <line x1="570" y1="30" x2="570" y2="190" stroke="#f59e0b" stroke-width="2"/>
+          <polygon points="570,195 565,185 575,185" fill="#f59e0b"/>
+          <text x="582" y="105" class="mh-s" style="fill:#fbbf24">Capacity ↑</text>
+          <text x="582" y="122" class="mh-s" style="fill:#fbbf24">Access Time ↑</text>
+        </svg>
+      `,
+      cacheMapping: `
+        <svg viewBox="0 0 650 185" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .cm-t { font-family: 'JetBrains Mono', monospace; font-size: 11px; fill: #f1f5f9; }
+          </style>
+          <text x="20" y="25" class="cm-t" style="fill:#38bdf8; font-weight:700">Direct Mapping: Physical Address Split & Modulo Formula</text>
+          <!-- Physical Address Bar -->
+          <rect x="40" y="45" width="180" height="40" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/>
+          <text x="105" y="70" class="cm-t" style="fill:#fbbf24; font-weight:700">TAG</text>
+
+          <rect x="220" y="45" width="200" height="40" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8" stroke-width="2"/>
+          <text x="275" y="70" class="cm-t" style="fill:#38bdf8; font-weight:700">CACHE INDEX</text>
+
+          <rect x="420" y="45" width="180" height="40" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="2"/>
+          <text x="462" y="70" class="cm-t" style="fill:#34d399; font-weight:700">BLOCK OFFSET</text>
+
+          <!-- Formula Box -->
+          <rect x="40" y="105" width="560" height="65" rx="8" fill="#111827" stroke="#1e293b"/>
+          <text x="60" y="130" class="cm-t">Cache Line Number (i) = (Main Memory Block Number j) mod (Total Cache Lines m)</text>
+          <text x="60" y="152" class="cm-t" style="fill:#38bdf8">Hit Condition: (Valid Bit == 1) AND (Stored Cache Tag == CPU Address Tag)</text>
+        </svg>
+      `,
+      dmaDiagram: `
+        <svg viewBox="0 0 650 200" xmlns="http://www.w3.org/2000/svg">
+          <style>
+            .dm-b { fill: #111827; stroke: #38bdf8; stroke-width: 2; rx: 8; }
+            .dm-t { font-family: 'Inter', sans-serif; font-size: 12px; fill: #f8fafc; font-weight: 700; }
+            .dm-s { font-family: 'JetBrains Mono', monospace; font-size: 10px; fill: #94a3b8; }
+          </style>
+          <!-- System Bus -->
+          <rect x="30" y="20" width="590" height="16" rx="4" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8"/>
+          <text x="235" y="32" class="dm-s" style="fill:#38bdf8; font-weight:700">SYSTEM BUS (Address, Data, Control)</text>
+
+          <!-- CPU -->
+          <rect x="40" y="75" width="145" height="95" class="dm-b"/>
+          <text x="95" y="110" class="dm-t">CPU</text>
+          <text x="62" y="130" class="dm-s">Sends BR / BG</text>
+          <text x="58" y="148" class="dm-s">High-Z during DMA</text>
+
+          <!-- DMA Controller -->
+          <rect x="245" y="75" width="165" height="95" class="dm-b" style="stroke:#f59e0b"/>
+          <text x="275" y="103" class="dm-t" style="fill:#fbbf24">DMA Controller</text>
+          <text x="262" y="122" class="dm-s">• Address Register</text>
+          <text x="262" y="138" class="dm-s">• Word Count Reg</text>
+          <text x="262" y="154" class="dm-s">• Control Register</text>
+
+          <!-- RAM -->
+          <rect x="470" y="75" width="145" height="95" class="dm-b" style="stroke:#10b981"/>
+          <text x="505" y="115" class="dm-t" style="fill:#34d399">Main Memory</text>
+          <text x="492" y="135" class="dm-s">Direct Read/Write</text>
+
+          <!-- Connections -->
+          <line x1="112" y1="36" x2="112" y2="75" stroke="#94a3b8" stroke-width="2"/>
+          <line x1="327" y1="36" x2="327" y2="75" stroke="#f59e0b" stroke-width="2"/>
+          <line x1="542" y1="36" x2="542" y2="75" stroke="#10b981" stroke-width="2"/>
+
+          <!-- BR/BG Handshake -->
+          <line x1="185" y1="105" x2="245" y2="105" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="193" y="99" class="dm-s" style="fill:#fbbf24">BR / BG</text>
+        </svg>
+      `
+    };
+
+    // ===========================================================
+    // 2. COMPLETE SYLLABUS CONTENT (5 UNITS, 22 DETAILED TOPICS)
+    // ===========================================================
+    const SYLLABUS_DATA = [
+      {
+        id: 'u1',
+        unitNumber: 'Unit 1',
+        title: 'Digital Logic & Number Systems',
+        subtitle: 'Number Conversions, Complements, Binary Codes, Boolean Algebra, K-Map, Combinational & Sequential Circuits',
+        topics: [
+          {
+            id: 'u1-t1',
+            title: 'Number Systems & Base Conversions (Binary, Octal, Decimal, Hexadecimal)',
+            importance: 'Very Important',
+            keywords: 'binary octal decimal hexadecimal base radix conversion fractional',
+            definition: 'A Number System is a mathematical notation for representing numbers of a given set using digits or symbols consistently according to a fixed Base (Radix, r).',
+            hinglish: 'Dekho simple shabdo mein: Computer sirf 0 aur 1 (Binary, base 2) samajhta hai, jabki hum insaan Decimal (base 10) use karte hain. Long binary numbers ko short mein likhne ke liye Octal (base 8, 3-bit group) aur Hexadecimal (base 16, 4-bit group: 0-9 aur A-F) use hota hai. Exam mein decimal se binary/octal/hex aur reverse conversion ka 5-mark numerical pakka aata hai!',
+            formulas: [
+              'Decimal to Base-r: Divide integer part repeatedly by r (read remainders bottom-to-top); multiply fractional part by r (read integers top-to-bottom).',
+              'Base-r to Decimal: Sum of (Digit × r^position), where position starts at 0 before decimal point and -1 after it.',
+              'Binary ↔ Octal: Group 3 binary bits from right to left. | Binary ↔ Hex: Group 4 binary bits from right to left.'
+            ],
+            numerical: {
+              problem: 'Convert (45.625)₁₀ into Binary (Base-2) and Hexadecimal (Base-16).',
+              steps: [
+                'Step 1 (Integer part 45 to Binary): 45÷2 = 22 (rem 1), 22÷2 = 11 (rem 0), 11÷2 = 5 (rem 1), 5÷2 = 2 (rem 1), 2÷2 = 1 (rem 0), 1÷2 = 0 (rem 1). Reading bottom-to-top ⇒ (101101)₂.',
+                'Step 2 (Fractional part 0.625 to Binary): 0.625 × 2 = 1.25 (int 1), 0.25 × 2 = 0.50 (int 0), 0.50 × 2 = 1.00 (int 1). Reading top-to-bottom ⇒ (.101)₂.',
+                'Step 3 (Combine Binary): (45.625)₁₀ = (101101.101)₂.',
+                'Step 4 (Binary to Hexadecimal via 4-bit grouping): Pad zeros: (0010 1101 . 1010)₂. Since 0010 = 2, 1101 = 13 (D), and 1010 = 10 (A) ⇒ (2D.A)₁₆.'
+              ]
+            },
+            examNotes: 'Hexadecimal digits A=10, B=11, C=12, D=13, E=14, F=15 yaad rakho. Fractional conversion mein multiplication tab tak karo jab tak fraction .00 na ho jaye ya 4 decimal places tak.'
+          },
+          {
+            id: 'u1-t2',
+            title: "Complements & Signed Binary Subtraction (1's, 2's, 9's, 10's Complement)",
+            importance: 'Very Important',
+            keywords: '1s complement 2s complement 9s 10s subtraction signed magnitude overflow',
+            definition: 'Complements are used in digital computers to simplify the subtraction operation and represent negative signed numbers inside registers.',
+            hinglish: 'Digital circuits mein subtractor alag se banane ke bajaye adder circuit se hi subtraction karwane ke liye complements use hote hain. Binary mein 1\'s complement ka matlab har bit ko flip karna (0 ko 1, 1 ko 0), aur 2\'s complement ka matlab 1\'s complement mein +1 add karna. Exam mein "Subtract X - Y using 2\'s complement" sabse favorite numerical hai.',
+            formulas: [
+              "1's Complement of N = (2ⁿ - 1) - N (Flip all bits)",
+              "2's Complement of N = 1's Complement + 1",
+              "Subtraction (A - B) using 2's Complement: Compute A + (2's complement of B). If End Carry = 1, discard carry (Answer is Positive). If End Carry = 0, take 2's complement of result and put a minus (-) sign."
+            ],
+            numerical: {
+              problem: 'Subtract (10101)₂ - (11011)₂ (i.e., 21 - 27) using 2\'s complement method.',
+              steps: [
+                'Step 1: Equalize bit lengths: A = 10101 (21), B = 11011 (27). Both are 5 bits.',
+                "Step 2: Find 2's complement of subtrahend B (11011): 1's complement = 00100. Add 1 ⇒ 00100 + 1 = 00101.",
+                'Step 3: Add A and 2\'s complement of B: 10101 + 00101 = 11010 (5 bits, End Carry = 0).',
+                'Step 4: Since End Carry = 0, result is negative. Take 2\'s complement of 11010: 1\'s comp = 00101 + 1 = 00110 (6). Final Answer = -(00110)₂ = -6.'
+              ]
+            },
+            examNotes: 'Shortcut to find 2\'s complement manually: Right side se bits copy karte jao jab tak pehla "1" na mil jaye; us pehle "1" ko as-it-is likho aur uske baad ke saare left bits ko flip kar do!'
+          },
+          {
+            id: 'u1-t3',
+            title: 'Binary Codes (BCD, Excess-3, Gray Code, ASCII & Parity Bit)',
+            importance: 'Important',
+            keywords: 'bcd 8421 excess 3 gray code reflected ascii parity error detection',
+            definition: 'Binary codes are standardized bit patterns used to represent decimal digits, alphanumeric characters, and error-checking information in digital systems.',
+            hinglish: 'Har binary code ka apna purpose hai: BCD (8421) mein har decimal digit ko 4-bit binary mein likhte hain. Excess-3 ek self-complementing code hai (BCD + 3). Gray Code ko "Unit Distance Code" kehte hain kyunki do consecutive numbers mein sirf 1 bit change hoti hai—yeh K-Map aur rotary encoders mein use hota hai.',
+            comparison: {
+              headers: ['Code Name', 'Type', 'Key Property / Formula', 'Primary Use'],
+              rows: [
+                ['BCD (8421)', 'Weighted', 'Each decimal digit (0-9) → 4-bit binary; 1010–1111 invalid', 'Digital clocks, calculators'],
+                ['Excess-3', 'Non-weighted', 'BCD + 0011 (3); Self-complementing', 'Decimal arithmetic circuits'],
+                ['Gray Code', 'Non-weighted', 'Only 1 bit changes between adjacent numbers (G = B ⊕ (B>>1))', 'K-Maps, shaft encoders'],
+                ['ASCII', 'Alphanumeric', '7-bit standard code (128 characters)', 'Keyboards, text encoding']
+              ]
+            },
+            examNotes: 'Binary to Gray conversion rule: MSB (leftmost bit) same rakho, phir har next bit ke liye adjacent binary bits ka XOR (Bᵢ ⊕ Bᵢ₊₁) karo.'
+          },
+          {
+            id: 'u1-t4',
+            title: "Logic Gates, Universal Gates & De Morgan's Theorems",
+            importance: 'Very Important',
+            keywords: 'logic gates and or not nand nor xor xnor universal de morgan boolean algebra',
+            definition: 'Logic gates are basic electronic building blocks that perform Boolean logic operations on one or more binary inputs to produce a single binary output.',
+            hinglish: 'Digital electronics ki ABC hai Logic Gates. AND gate tabhi 1 deta hai jab saare inputs 1 hon; OR gate tab 1 deta hai jab kam se kam ek input 1 ho. NAND aur NOR ko "Universal Gates" kehte hain kyunki akela NAND ya akela NOR gate duniya ka koi bhi logic circuit bana sakta hai. De Morgan\'s theorem expressions ko simplify karne mein sabse zyada kaam aata hai.',
+            diagram: DIAGRAMS.logicGates,
+            formulas: [
+              "De Morgan's 1st Theorem: (A · B)' = A' + B' (Break the line, change the sign)",
+              "De Morgan's 2nd Theorem: (A + B)' = A' · B'",
+              'Absorption Law: A + A·B = A  |  A·(A + B) = A',
+              'Redundancy Law: A + A\'·B = A + B'
+            ],
+            examNotes: 'Exam mein "Realize AND, OR, NOT using only NAND gates" aksar pucha jata hai: NOT = 1 NAND (inputs tied), AND = 2 NANDs, OR = 3 NANDs.'
+          },
+          {
+            id: 'u1-t5',
+            title: 'Karnaugh Maps (K-Map) Simplification (SOP, POS & Don’t Care)',
+            importance: 'Very Important',
+            keywords: 'kmap karnaugh map sop pos minterm maxterm octet quad pair dont care',
+            definition: 'A Karnaugh Map (K-Map) is a graphical grid method used to minimize Boolean algebraic expressions without having to apply complex algebraic theorems.',
+            hinglish: 'K-Map university exam ka 100% sure-shot numerical topic hai! Isme 2ⁿ cells hote hain (4 variables ke liye 16 cells). Rows aur columns Gray code order (00, 01, 11, 10) mein hote hain taaki adjacent cells mein sirf 1 variable change ho. Hum 1s ke bade groups banate hain: Octet (8 ones → 3 variables eliminate), Quad (4 ones → 2 variables eliminate), Pair (2 ones → 1 variable eliminate).',
+            diagram: DIAGRAMS.kMapDiagram,
+            numerical: {
+              problem: 'Minimize F(A, B, C, D) = Σm(0, 1, 4, 5, 14, 15) using a 4-variable K-Map.',
+              steps: [
+                'Step 1: Draw a 4×4 K-Map with AB on rows (00, 01, 11, 10) and CD on columns (00, 01, 11, 10).',
+                'Step 2: Place "1" in cells m0, m1, m4, m5, m14, and m15.',
+                'Step 3: Form Quad 1 with (m0, m1, m4, m5): Across rows 00 & 01, A=0 is constant (A\'). Across cols 00 & 01, C=0 is constant (C\'). Term = A\'C\'.',
+                'Step 4: Form Pair 2 with (m14, m15): Row is 11 (AB), Cols are 11 & 10 (C=1 is constant). Term = ABC.',
+                'Step 5: Final Minimized SOP Expression: F(A, B, C, D) = A\'C\' + ABC.'
+              ]
+            },
+            examNotes: 'Map Rolling (opposite edges aur 4 corners ko wrap-around group karna) mat bhoolna! Don\'t care (X) ko tabhi group mein lo jab woh kisi existing 1 ke group ko bada (Quad/Octet) bana raha ho.'
+          },
+          {
+            id: 'u1-t6',
+            title: 'Combinational Circuits (Half/Full Adder, MUX, DEMUX, Decoder, Encoder)',
+            importance: 'Very Important',
+            keywords: 'combinational half adder full adder multiplexer mux demux decoder encoder',
+            definition: 'A Combinational Circuit is a digital circuit whose output at any instant depends solely on the present combination of inputs, without any memory element.',
+            hinglish: 'Combinational circuits mein koi memory ya feedback nahi hota. Half Adder 2 bits add karta hai (Sum = A⊕B, Carry = AB), par pichli carry add nahi kar pata. Isliye Full Adder use hota hai jo 3 bits (A, B, Cin) add karta hai. Multiplexer (MUX) ek "Data Selector" hai jo 2ⁿ inputs mein se kisi ek ko select lines ke zariye output par bhejta hai.',
+            diagram: DIAGRAMS.fullAdder,
+            formulas: [
+              'Half Adder: Sum = A ⊕ B,  Carry = A · B',
+              'Full Adder: Sum = A ⊕ B ⊕ Cin,  Cout = A·B + Cin·(A ⊕ B) (Built using 2 Half Adders + 1 OR gate)',
+              'Decoder: n inputs → 2ⁿ outputs (Used in memory address decoding)',
+              'Multiplexer (2ⁿ : 1): 2ⁿ data inputs, n select lines, 1 output'
+            ],
+            examNotes: 'Difference yaad rakho: Decoder binary code ko active output line mein badalta hai, jabki Encoder active input line ko binary code mein badalta hai.'
+          },
+          {
+            id: 'u1-t7',
+            title: 'Sequential Circuits (Flip-Flops: SR, JK, D, T, Master-Slave & Counters)',
+            importance: 'Very Important',
+            keywords: 'sequential flip flop sr jk d t master slave race around register counter',
+            definition: 'A Sequential Circuit contains combinational logic plus memory elements (Flip-Flops), so its output depends on both present inputs and past state.',
+            hinglish: 'Flip-Flop 1-bit memory cell hai. SR Flip-Flop mein S=1, R=1 par "Invalid/Forbidden" state aati hai. Isko solve karne ke liye JK Flip-Flop banaya gaya jisme J=1, K=1 par output "Toggle" hota hai. Lekin level-triggered JK mein agar clock pulse lambi ho toh output baar-baar toggle hota hai—ise "Race Around Condition" kehte hain, jise Master-Slave JK Flip-Flop solve karta hai.',
+            comparison: {
+              headers: ['Flip-Flop', 'Inputs', 'Key Behavior / Characteristic Eq.', 'Main Application'],
+              rows: [
+                ['SR', 'S, R', 'S=1,R=1 is Invalid; Q(t+1) = S + R\'Q', 'Basic latch / control'],
+                ['JK', 'J, K', 'J=1,K=1 Toggles; Q(t+1) = JQ\' + K\'Q', 'Counters, universal FF'],
+                ['D (Data)', 'D', 'Q(t+1) = D (Transparent/Delay)', 'Registers, RAM cells'],
+                ['T (Toggle)', 'T', 'T=1 toggles state; Q(t+1) = T ⊕ Q', 'Frequency dividers, binary counters']
+              ]
+            },
+            examNotes: 'Race Around Condition (J=1, K=1, t_pd < t_pulse) aur uska solution (Edge Triggering / Master-Slave JK) 5-mark question mein bahut pucha jata hai.'
+          }
+        ]
+      },
+      {
+        id: 'u2',
+        unitNumber: 'Unit 2',
+        title: 'Basic Computer Organization & Design',
+        subtitle: 'Von Neumann Architecture, Registers, Common Bus System, Instruction Formats, Control Unit & Addressing Modes',
+        topics: [
+          {
+            id: 'u2-t1',
+            title: 'Functional Units & Von Neumann vs. Harvard Architecture',
+            importance: 'Very Important',
+            keywords: 'von neumann harvard stored program bottleneck functional units cpu alu',
+            definition: 'Computer Architecture defines the functional behavior and programmer-visible attributes of a computer, primarily based on John von Neumann’s Stored-Program Concept.',
+            hinglish: 'Von Neumann architecture kehta hai ki Program (instructions) aur Data dono ek hi Main Memory mein store honge aur ek hi common bus se CPU tak jayenge. Iska ek drawback hai "Von Neumann Bottleneck"—CPU ek hi clock cycle mein instruction aur data dono ek saath fetch nahi kar sakta. Harvard architecture mein instruction memory aur data memory alag-alag hoti hain.',
+            diagram: DIAGRAMS.vonNeumann,
+            comparison: {
+              headers: ['Feature', 'Von Neumann Architecture', 'Harvard Architecture'],
+              rows: [
+                ['Memory Space', 'Single shared memory for code & data', 'Separate memories for code & data'],
+                ['System Bus', 'Common bus (causes bottleneck)', 'Separate buses (parallel access)'],
+                ['Hardware Cost', 'Simpler & cheaper', 'Complex & more expensive'],
+                ['Usage', 'General-purpose PCs, laptops', 'Microcontrollers (AVR, PIC), DSPs']
+              ]
+            },
+            examNotes: 'Stored-Program Concept (1945) ka credit John von Neumann ko jata hai. Exam mein diagram ke saath 5 functional units (Input, Output, Memory, ALU, Control Unit) zaroor likho.'
+          },
+          {
+            id: 'u2-t2',
+            title: 'Computer Registers & 16-Bit Common Bus System',
+            importance: 'Very Important',
+            keywords: 'registers ac dr ar ir pc tr inpr outr common bus multiplexer',
+            definition: 'Registers are ultra-fast, small storage locations inside the CPU used to hold instructions, memory addresses, operands, and intermediate ALU results.',
+            hinglish: 'Mano\'s Basic Computer model mein 8 main registers hote hain aur unhe aapas mein connect karne ke liye 16-bit Common Bus hoti hai (taaki har register ke beech alag wires na bichhani padein). Bus par ek time par kaunsa register data bhejega, yeh 3 selection lines (S2, S1, S0) decide karti hain.',
+            diagram: DIAGRAMS.commonBus,
+            comparison: {
+              headers: ['Register', 'Full Name', 'Bits', 'Function in CPU'],
+              rows: [
+                ['PC', 'Program Counter', '12', 'Holds address of NEXT instruction to be executed'],
+                ['AR', 'Address Register', '12', 'Holds memory address for Read/Write operation'],
+                ['IR', 'Instruction Register', '16', 'Holds CURRENT instruction fetched from memory'],
+                ['DR', 'Data Register', '16', 'Holds memory operand fetched from RAM'],
+                ['AC', 'Accumulator', '16', 'General-purpose processor register for ALU results'],
+                ['TR', 'Temporary Register', '16', 'Holds temporary data during processing'],
+                ['INPR / OUTR', 'Input / Output Reg', '8', 'Holds 8-bit character from input / to output device']
+              ]
+            },
+            examNotes: 'Memory size 4096 words (4K × 16) hone ke kaaran AR aur PC 12-bit ke hote hain (2¹² = 4096), jabki data registers (DR, AC, IR, TR) 16-bit ke hote hain.'
+          },
+          {
+            id: 'u2-t3',
+            title: 'Computer Instructions & Instruction Formats',
+            importance: 'Important',
+            keywords: 'instruction format opcode direct indirect memory reference register reference io',
+            definition: 'An Instruction Format defines the layout of bits in a machine instruction, typically divided into Mode bit (I), Operation Code (Opcode), and Address field.',
+            hinglish: '16-bit basic computer instruction ke 3 parts hote hain: Bits 0–11 (12 bits) Address ke liye, Bits 12–14 (3 bits) Opcode ke liye (total 2³ = 8 opcodes: 000 se 111), aur Bit 15 Mode bit (I) ke liye. Agar Opcode 111 nahi hai toh woh Memory-Reference Instruction hai; agar Opcode = 111 aur I = 0 hai toh Register-Reference; aur Opcode = 111, I = 1 hai toh I/O Instruction.',
+            formulas: [
+              '16-bit Format: [ I (1 bit: 15) ] [ Opcode (3 bits: 14–12) ] [ Address (12 bits: 11–0) ]',
+              'I = 0 → Direct Addressing (Address field holds actual operand address)',
+              'I = 1 → Indirect Addressing (Address field holds pointer to operand address)'
+            ],
+            examNotes: 'Three instruction categories: 1) Memory-Reference (AND, ADD, LDA, STA, BUN, BSA, ISZ), 2) Register-Reference (CLA, CMA, INC, HLT), 3) Input-Output (INP, OUT, SKI, SKO).'
+          },
+          {
+            id: 'u2-t4',
+            title: 'Timing & Control Unit (Hardwired vs. Microprogrammed & Instruction Cycle)',
+            importance: 'Very Important',
+            keywords: 'timing control hardwired microprogrammed instruction cycle fetch decode execute',
+            definition: 'The Control Unit generates timing and control signals that coordinate all data transfers and ALU operations during each Instruction Cycle.',
+            hinglish: 'Har instruction ek cycle se guzarti hai: Fetch → Decode → (Indirect if I=1) → Execute. Ise control karne ke do tareeke hain: Hardwired Control (logic gates & flip-flops se bana circuit—bahut fast par modify karna mushkil) aur Microprogrammed Control (ek chhoti Control Memory mein microinstructions store hoti hain—flexible aur easy to debug).',
+            diagram: DIAGRAMS.instructionCycle,
+            comparison: {
+              headers: ['Parameter', 'Hardwired Control Unit', 'Microprogrammed Control Unit'],
+              rows: [
+                ['Implementation', 'Combinational logic gates, decoders, counters', 'Control Memory (ROM/PLA) storing microprograms'],
+                ['Speed', 'Very Fast', 'Comparatively Slower (control memory fetch)'],
+                ['Modification', 'Difficult (requires rewiring hardware)', 'Easy (update microcode in memory)'],
+                ['Architecture Fit', 'RISC Processors', 'CISC Processors']
+              ]
+            },
+            examNotes: 'Fetch phase ke RTL (Register Transfer Language) statements rat lo: T0: AR ← PC | T1: IR ← M[AR], PC ← PC + 1 | T2: Decode Opcode IR(12-14), AR ← IR(0-11), I ← IR(15).'
+          },
+          {
+            id: 'u2-t5',
+            title: 'Addressing Modes (With Effective Address Numericals)',
+            importance: 'Very Important',
+            keywords: 'addressing modes immediate direct indirect register relative indexed effective address',
+            definition: 'Addressing Modes specify the rules for interpreting or modifying the address field of an instruction to compute the Effective Address (EA) of the operand.',
+            hinglish: 'CPU ko operand kahan se uthana hai—yeh batane ke tareeke ko Addressing Mode kehte hain. Direct mode mein instruction mein hi memory address likha hota hai; Immediate mode mein seedha constant value likhi hoti hai; Indirect mode mein address ke andar ek aur address (pointer) hota hai. Exam mein Effective Address (EA) nikalne ka numerical bahut common hai!',
+            formulas: [
+              'Immediate Mode: Operand = Address Field (No memory reference needed)',
+              'Direct Mode: EA = Address Field (A)',
+              'Indirect Mode: EA = Memory[A]',
+              'PC-Relative Mode: EA = PC + A (Note: PC already points to NEXT instruction)',
+              'Indexed Mode: EA = Index Register (XR) + A'
+            ],
+            numerical: {
+              problem: 'A 2-word instruction is stored at memory location 200 with address field = 500. Index Register (XR) = 100, Register R1 = 400. Memory[500] = 800, Memory[600] = 900. Find Effective Address (EA) and Operand for: (a) Direct, (b) Indirect, (c) PC-Relative, (d) Indexed.',
+              steps: [
+                'Note: Instruction is at 200 and takes 2 words (200 & 201), so during execution PC = 202.',
+                '(a) Direct Mode: EA = 500 ⇒ Operand = Memory[500] = 800.',
+                '(b) Indirect Mode: EA = Memory[500] = 800 ⇒ Operand = Memory[800].',
+                '(c) PC-Relative Mode: EA = PC + Address = 202 + 500 = 702 ⇒ Operand = Memory[702].',
+                '(d) Indexed Mode: EA = XR + Address = 100 + 500 = 600 ⇒ Operand = Memory[600] = 900.'
+              ]
+            },
+            examNotes: 'PC-Relative numerical mein dhyan rakhna ki Fetch ke baad PC increment ho chuka hota hai (PC = current_addr + instruction_size)!'
+          }
+        ]
+      },
+      {
+        id: 'u3',
+        unitNumber: 'Unit 3',
+        title: 'Central Processing Unit (CPU) & Pipelining',
+        subtitle: 'General Register Organization, Control Word, Stack & Reverse Polish Notation, RISC vs. CISC, Instruction Pipelining',
+        topics: [
+          {
+            id: 'u3-t1',
+            title: 'General Register Organization & Control Word',
+            importance: 'Important',
+            keywords: 'general register organization control word sela selb seld opr alu',
+            definition: 'General Register Organization connects multiple CPU registers (R1–R7) to two multiplexers feeding an ALU, governed by a binary Control Word.',
+            hinglish: 'Baar-baar slow Main Memory jaane ke bajaye CPU apne andar 7–16 registers rakhta hai. Jab operation R1 ← R2 + R3 karna hota hai, toh SELA R2 ko select karta hai, SELB R3 ko, OPR ADD operation select karta hai, aur SELD result ko R1 mein load karta hai. In chaaron selector bits ke combination ko Control Word kehte hain.',
+            formulas: [
+              'Micro-operation Format: R1 ← R2 + R3',
+              'Control Word = [ SELA (3 bits) | SELB (3 bits) | SELD (3 bits) | OPR (5 bits) ] = 14 bits'
+            ],
+            examNotes: 'Agar SELA = 000 ho toh external Input select hota hai, aur SELD = 000 ho toh result kisi register mein save nahi hota (Output bus par jata hai).'
+          },
+          {
+            id: 'u3-t2',
+            title: 'Stack Organization & Reverse Polish Notation (Postfix)',
+            importance: 'Very Important',
+            keywords: 'stack push pop lifo sp register memory stack reverse polish postfix rpn',
+            definition: 'A Stack is a Last-In-First-Out (LIFO) storage structure managed by a Stack Pointer (SP) register that always points to the top item.',
+            hinglish: 'Stack ek plates ke dher (LIFO) jaisa hota hai. Do main operations hain: PUSH (top par item dalna) aur POP (top se item nikalna). Zero-address instructions (stack-based CPUs) arithmetic expressions ko evaluate karne ke liye Reverse Polish Notation (Postfix) use karte hain, jisme operator operands ke baad aata hai (jaise A + B ko A B + likhte hain) aur parentheses ki zaroorat nahi padti.',
+            formulas: [
+              'PUSH Operation: SP ← SP + 1;  M[SP] ← DR;  If (SP == 0) then FULL ← 1;  EMTY ← 0',
+              'POP Operation: DR ← M[SP];  SP ← SP - 1;  If (SP == 0) then EMTY ← 1;  FULL ← 0'
+            ],
+            numerical: {
+              problem: 'Convert (3 * 4) + (5 * 6) into Reverse Polish Notation (Postfix) and evaluate it using a stack.',
+              steps: [
+                'Step 1 (Infix to Postfix): (3 * 4) → 3 4 * ; (5 * 6) → 5 6 * ; Combine with + ⇒ 3 4 * 5 6 * +.',
+                'Step 2: PUSH 3 → Stack: [3]. PUSH 4 → Stack: [3, 4].',
+                'Step 3: Read "*" → POP 4 & 3, compute 3 × 4 = 12, PUSH 12 → Stack: [12].',
+                'Step 4: PUSH 5 → Stack: [12, 5]. PUSH 6 → Stack: [12, 5, 6].',
+                'Step 5: Read "*" → POP 6 & 5, compute 5 × 6 = 30, PUSH 30 → Stack: [12, 30].',
+                'Step 6: Read "+" → POP 30 & 12, compute 12 + 30 = 42, PUSH 42 → Final Result = 42.'
+              ]
+            },
+            examNotes: 'Memory stack mein aksar stack downward (high address se low address ki taraf) grow karta hai, tab PUSH par SP ← SP - 1 hota hai.'
+          },
+          {
+            id: 'u3-t3',
+            title: 'RISC vs. CISC Architecture',
+            importance: 'Very Important',
+            keywords: 'risc cisc reduced complex instruction set load store pipelining',
+            definition: 'RISC (Reduced Instruction Set Computer) emphasizes simple, fixed-length single-cycle instructions, whereas CISC (Complex Instruction Set Computer) uses rich, variable-length multi-cycle instructions.',
+            hinglish: 'CISC (jaise Intel x86) ka funda hai ki hardware ko complex banao taaki ek hi instruction mein bada kaam ho jaye (compiler ka kaam aasaan). RISC (jaise ARM, MIPS) ka funda hai ki instructions ko chhota aur fixed size (32-bit) rakho taaki har instruction 1 clock cycle mein execute ho aur pipelining super-fast chale!',
+            comparison: {
+              headers: ['Feature', 'RISC', 'CISC'],
+              rows: [
+                ['Instruction Set', 'Small, simple (~30–50 instructions)', 'Large, complex (100–300+ instructions)'],
+                ['Instruction Length', 'Fixed length (e.g., 32 bits)', 'Variable length (1 to 15 bytes)'],
+                ['Execution Time', 'Single clock cycle per instruction', 'Multiple clock cycles per instruction'],
+                ['Memory Access', 'Only LOAD & STORE access memory', 'Many instructions directly access memory'],
+                ['Registers', 'Large number of general registers (32+)', 'Fewer registers (8–16)'],
+                ['Control Unit', 'Hardwired Control', 'Microprogrammed Control'],
+                ['Examples', 'ARM, MIPS, RISC-V, Apple Silicon', 'Intel x86, AMD64, VAX']
+              ]
+            },
+            examNotes: 'RISC vs. CISC comparison table university exams ke sabse scoring questions mein se ek hai—kam se kam 6 points table format mein likho.'
+          },
+          {
+            id: 'u3-t4',
+            title: 'Instruction Pipelining, Hazards & Speedup Numericals',
+            importance: 'Very Important',
+            keywords: 'pipelining parallel processing stages hazards structural data control speedup',
+            definition: 'Pipelining is a technique of decomposing a sequential process into sub-operations, with each sub-process executed in a dedicated segment operating concurrently.',
+            hinglish: 'Pipelining bilkul car assembly line jaisi hai: Jab pehli instruction Execute (EX) ho rahi hoti hai, tabhi doosri Fetch Operand (FO), teesri Decode (DA), aur chauthi Fetch Instruction (FI) ho rahi hoti hai. Isse throughput badh jata hai! Par 3 Hazards isme rukawat dalte hain: Structural Hazard (hardware resource clash), Data Hazard (next instruction ko pichli ka result chahiye), aur Control Hazard (Branch/Jump instructions).',
+            diagram: DIAGRAMS.pipelineDiagram,
+            formulas: [
+              'Non-Pipelined Time (T_seq) = n × k × tp',
+              'Pipelined Time (T_pipe) = (k + n - 1) × tp   (k = stages, n = instructions, tp = clock cycle)',
+              'Speedup (S) = T_seq / T_pipe = (n × k) / (k + n - 1)  → Approaches k as n → ∞'
+            ],
+            numerical: {
+              problem: 'A 4-segment pipeline has a clock cycle time tp = 20 ns. Calculate the time taken to execute 100 tasks in both non-pipelined and pipelined systems, and find the Speedup ratio.',
+              steps: [
+                'Given: k = 4 segments, n = 100 tasks, tp = 20 ns.',
+                'Step 1 (Non-Pipelined Time): T_seq = n × k × tp = 100 × 4 × 20 ns = 8000 ns.',
+                'Step 2 (Pipelined Time): T_pipe = (k + n - 1) × tp = (4 + 100 - 1) × 20 ns = 103 × 20 ns = 2060 ns.',
+                'Step 3 (Speedup Ratio): S = 8000 / 2060 ≈ 3.88 (Very close to ideal speedup of 4).'
+              ]
+            },
+            examNotes: 'Control Hazards ko reduce karne ke liye Branch Prediction, Delayed Branch, aur Prefetch Target Instruction techniques use hoti hain.'
+          }
+        ]
+      },
+      {
+        id: 'u4',
+        unitNumber: 'Unit 4',
+        title: 'Memory Organization',
+        subtitle: 'Memory Hierarchy, RAM & ROM Types, Cache Mapping Techniques, Hit Ratio Numericals & Virtual Memory',
+        topics: [
+          {
+            id: 'u4-t1',
+            title: 'Memory Hierarchy (Speed, Cost & Capacity Pyramid)',
+            importance: 'Very Important',
+            keywords: 'memory hierarchy registers cache ram secondary storage locality of reference',
+            definition: 'Memory Hierarchy organizes storage devices in levels based on access speed, cost per bit, and capacity to give the CPU an illusion of fast yet huge memory.',
+            hinglish: 'Fast memory (Registers/Cache) bahut mehangi hoti hai, aur sasti memory (Hard Disk/SSD) slow hoti hai. Isliye computer mein pyramid banaya jata hai: CPU ke sabse paas chhoti par super-fast Cache, phir Main Memory (RAM), aur neeche badi Secondary Storage. Yeh "Locality of Reference" principle par kaam karta hai.',
+            diagram: DIAGRAMS.memoryHierarchy,
+            examNotes: 'Top to Bottom: Speed decreases, Cost per bit decreases, Capacity increases, Access Time increases.'
+          },
+          {
+            id: 'u4-t2',
+            title: 'Main Memory: RAM (SRAM vs. DRAM), ROM & Chip Numericals',
+            importance: 'Important',
+            keywords: 'ram rom sram dram prom eprom eeprom address lines data lines chip count',
+            definition: 'Main Memory holds active programs and data directly accessible by the CPU, consisting of volatile RAM (SRAM/DRAM) and non-volatile ROM.',
+            hinglish: 'RAM volatile hai (power off toh data gayab). SRAM flip-flops se banti hai—fast hai aur refresh nahi mangti (Cache mein use hoti hai). DRAM capacitors se banti hai—sasti aur high density hai par baar-baar refresh karni padti hai (Main RAM). ROM non-volatile hai (BIOS/firmware store karti hai).',
+            comparison: {
+              headers: ['Feature', 'SRAM (Static RAM)', 'DRAM (Dynamic RAM)'],
+              rows: [
+                ['Storage Element', 'Flip-Flops (6 transistors/cell)', 'Tiny Capacitor + 1 Transistor'],
+                ['Refreshing', 'Not required', 'Periodic refreshing required (every few ms)'],
+                ['Speed & Cost', 'Very Fast & Expensive', 'Slower & Cheaper'],
+                ['Primary Use', 'L1/L2/L3 Cache Memory', 'Main System Memory (DDR4/DDR5)']
+              ]
+            },
+            numerical: {
+              problem: 'How many 128 × 8 RAM chips are needed to provide a memory capacity of 2048 bytes? Also find the number of address lines required for 2048 bytes.',
+              steps: [
+                'Step 1: Desired Capacity = 2048 bytes = 2048 × 8 bits.',
+                'Step 2: Available Chip Capacity = 128 × 8 bits.',
+                'Step 3: Number of Chips = (2048 × 8) / (128 × 8) = 2048 / 128 = 16 RAM chips.',
+                'Step 4: Address lines for 2048 bytes: Since 2048 = 2¹¹, 11 address lines are needed (7 lines to select 1 of 128 bytes inside a chip, and 4 lines to a 4×16 decoder to select 1 of 16 chips).'
+              ]
+            },
+            examNotes: 'ROM types: PROM (one-time programmable), EPROM (erased by UV light), EEPROM (electrically erased byte-by-byte, base of Flash memory).'
+          },
+          {
+            id: 'u4-t3',
+            title: 'Cache Memory & Mapping Techniques (Direct, Associative, Set-Associative)',
+            importance: 'Very Important',
+            keywords: 'cache mapping direct associative set associative hit ratio miss write through write back',
+            definition: 'Cache Memory is a small, high-speed SRAM buffer placed between the CPU and Main Memory; Mapping defines how main memory blocks are placed into cache lines.',
+            hinglish: 'Jab CPU koi address mangta hai aur woh Cache mein mil jaye toh "Cache Hit", nahi mile toh "Cache Miss". Main memory ke blocks ko cache mein rakhne ke 3 tareeke hain: 1) Direct Mapping (har block ka fixed ghar: i = j mod m), 2) Fully Associative (koi bhi block kahin bhi ja sakta hai), aur 3) k-Way Set-Associative (dono ka best combination).',
+            diagram: DIAGRAMS.cacheMapping,
+            formulas: [
+              'Hit Ratio (h) = Number of Cache Hits / Total Memory References',
+              'Simultaneous Access Average Time: T_avg = h · Tc + (1 - h) · Tm',
+              'Hierarchical Access Average Time: T_avg = Tc + (1 - h) · Tm'
+            ],
+            numerical: {
+              problem: 'A system has Cache access time Tc = 10 ns and Main Memory access time Tm = 100 ns. If the Cache Hit Ratio is 0.90 (90%), find the Average Memory Access Time (hierarchical access).',
+              steps: [
+                'Given: Tc = 10 ns, Tm = 100 ns, Hit Ratio h = 0.90 ⇒ Miss Rate (1 - h) = 0.10.',
+                'Formula (Hierarchical): T_avg = Tc + (1 - h) × Tm.',
+                'Substitute values: T_avg = 10 ns + (0.10 × 100 ns) = 10 + 10 = 20 ns.',
+                'Conclusion: Average access time drops from 100 ns down to 20 ns (5× faster)!'
+              ]
+            },
+            examNotes: 'Cache Write Policies: Write-Through (Cache aur RAM dono ek saath update—consistent par slow) vs. Write-Back (pehle sirf Cache update with Dirty Bit, replace hone par RAM update—fast).'
+          },
+          {
+            id: 'u4-t4',
+            title: 'Virtual Memory, Paging & TLB',
+            importance: 'Important',
+            keywords: 'virtual memory paging page table page fault tlb thrashing',
+            definition: 'Virtual Memory is a memory management technique that lets programs execute even if they are larger than physical RAM by keeping inactive pages on secondary disk.',
+            hinglish: 'Agar aapki RAM 4 GB hai par game 8 GB ka hai, tab bhi woh chal jata hai—ise Virtual Memory kehte hain. Program ko fixed-size "Pages" mein aur RAM ko equal-size "Frames" mein baanta jata hai. Page Table Virtual Address ko Physical Address mein translate karta hai, aur is translation ko fast karne ke liye TLB (Translation Lookaside Buffer) use hota hai.',
+            examNotes: 'Page Fault tab hota hai jab CPU aisa page access kare jo abhi RAM mein nahi balki Hard Disk/SSD par hai. OS use disk se RAM mein load karta hai (FIFO ya LRU page replacement algorithm se).'
+          }
+        ]
+      },
+      {
+        id: 'u5',
+        unitNumber: 'Unit 5',
+        title: 'Input-Output (I/O) Organization',
+        subtitle: 'I/O Interface, Isolated vs. Memory-Mapped I/O, Programmed I/O, Interrupt-Driven I/O, DMA & Priority Interrupts',
+        topics: [
+          {
+            id: 'u5-t1',
+            title: 'I/O Interface & Isolated I/O vs. Memory-Mapped I/O',
+            importance: 'Important',
+            keywords: 'io interface isolated memory mapped command status data register',
+            definition: 'An I/O Interface resolves speed, data-format, and electromechanical differences between the high-speed CPU and slower peripheral devices.',
+            hinglish: 'Keyboard, Printer, aur Hard Disk CPU se bahut slow hote hain, isliye unhe seedha CPU bus se nahi jodte—beech mein I/O Interface module lagate hain. CPU I/O ports ko address karne ke liye do tareeke apnata hai: Memory-Mapped I/O (RAM aur I/O ek hi address space share karte hain) aur Isolated I/O (I/O ke liye alag IN/OUT instructions aur separate address space hota hai).',
+            comparison: {
+              headers: ['Feature', 'Memory-Mapped I/O', 'Isolated (I/O-Mapped) I/O'],
+              rows: [
+                ['Address Space', 'Shared with Main Memory', 'Separate address space for I/O'],
+                ['Instructions Used', 'Normal memory instructions (LOAD, STORE)', 'Dedicated I/O instructions (IN, OUT)'],
+                ['Control Signals', 'Single Read/Write signal set', 'Separate MEMR/MEMW & IOR/IOW signals'],
+                ['Available RAM Space', 'Slightly reduced due to I/O addresses', 'Full memory address space available']
+              ]
+            },
+            examNotes: 'I/O Interface ke 4 registers: Data-In, Data-Out, Status Register (busy/ready flags), aur Control/Command Register.'
+          },
+          {
+            id: 'u5-t2',
+            title: 'Modes of Data Transfer (Programmed I/O, Interrupt-Driven I/O & DMA)',
+            importance: 'Very Important',
+            keywords: 'programmed io interrupt driven dma direct memory access burst cycle stealing',
+            definition: 'Data transfer between main memory and I/O devices is handled via three primary mechanisms: Programmed I/O, Interrupt-Driven I/O, and Direct Memory Access (DMA).',
+            hinglish: '1) Programmed I/O mein CPU baar-baar status flag check karta rehta hai (Polling)—CPU ka time waste hota hai. 2) Interrupt-Driven I/O mein jab device ready hota hai tab woh CPU ko Interrupt signal bhejta hai. 3) Bulk data (jaise Hard Disk se RAM mein movie copy karna) ke liye DMA (Direct Memory Access) best hai—is-mein DMA Controller bina CPU ko disturb kiye seedha RAM aur I/O ke beech data transfer karta hai!',
+            diagram: DIAGRAMS.dmaDiagram,
+            comparison: {
+              headers: ['Transfer Mode', 'CPU Involvement', 'Speed / Efficiency', 'Best Use Case'],
+              rows: [
+                ['Programmed I/O', '100% busy polling status flag', 'Lowest (wastes CPU cycles)', 'Simple low-speed microcontrollers'],
+                ['Interrupt-Driven I/O', 'Only when device raises Interrupt', 'Moderate', 'Keyboard, mouse, serial ports'],
+                ['DMA (Direct Memory Access)', 'Only at start & end of block transfer', 'Highest (direct RAM ↔ I/O)', 'Disk drives, SSDs, network cards, GPU']
+              ]
+            },
+            examNotes: 'DMA ke 2 signals zaroor likho: BR (Bus Request - DMA CPU se bus mangta hai) aur BG (Bus Grant - CPU bus dekar apni lines ko High-Impedance state mein daal deta hai).'
+          },
+          {
+            id: 'u5-t3',
+            title: 'Priority Interrupts (Daisy Chaining & Parallel Priority)',
+            importance: 'Important',
+            keywords: 'priority interrupt daisy chaining parallel mask register vector address',
+            definition: 'A Priority Interrupt system establishes which device gets serviced first when multiple I/O devices generate interrupt requests simultaneously.',
+            hinglish: 'Agar Keyboard aur Hard Disk dono ek hi microsecond par CPU ko interrupt bhejein, toh pehle kiski suni jayegi? Yeh Priority Interrupt decide karta hai. Daisy Chaining ek sasta serial hardware method hai jisme highest priority device CPU ke sabse paas lagaya jata hai (PI → PO chain). Parallel Priority mein hardware Priority Encoder aur Mask Register use hota hai jo super-fast hai.',
+            examNotes: 'Daisy Chaining mein agar koi high-priority device kharab ho jaye ya signal pass na kare toh chain mein aage ke lower-priority devices starve ho sakte hain.'
+          }
+        ]
+      }
+    ];
+
+    // ===========================================================
+    // 3. LAST-MINUTE CHECKLIST & 20 PRACTICE MCQS
+    // ===========================================================
+    const CHECKLIST_ITEMS = [
+      'Practice 2\'s Complement binary subtraction (both Carry=1 and Carry=0 cases)',
+      'Solve at least two 4-variable K-Maps (Octet, Quad, Pair & Map Rolling)',
+      'Draw logic diagrams for Full Adder, 4:1 MUX, and Master-Slave JK Flip-Flop',
+      'Memorize Mano\'s 8 CPU Registers (PC, AR, IR, DR, AC, TR, INPR, OUTR) & Common Bus',
+      'Revise all 8 Addressing Modes & Effective Address (EA) formulas',
+      'Write 6-point comparison tables: Von Neumann vs. Harvard & RISC vs. CISC',
+      'Practice 4-stage Pipeline Speedup & Cache Average Access Time numericals',
+      'Draw DMA Controller block diagram (BR, BG, Address & Word Count registers)'
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: '1. What is the 2\'s complement representation of the 8-bit binary number 00101100?',
+        options: ['11010011', '11010100', '11010010', '00101101'],
+        ans: 1,
+        exp: '1\'s complement of 00101100 is 11010011. Adding 1 gives 11010011 + 1 = 11010100.'
+      },
+      {
+        q: '2. Convert the hexadecimal number (2F)₁₆ into its decimal equivalent.',
+        options: ['31', '45', '47', '52'],
+        ans: 2,
+        exp: '(2F)₁₆ = (2 × 16¹) + (15 × 16⁰) = 32 + 15 = 47.'
+      },
+      {
+        q: '3. Which binary code is also known as a "Unit Distance Code" because only one bit changes between consecutive values?',
+        options: ['BCD (8421)', 'Excess-3 Code', 'Gray Code', 'ASCII'],
+        ans: 2,
+        exp: 'Gray Code changes only a single bit between adjacent numbers, preventing glitch errors in K-Maps and rotary encoders.'
+      },
+      {
+        q: '4. According to De Morgan\'s Theorem, the Boolean expression (A + B)\' is equivalent to:',
+        options: ['A\' + B\'', 'A\' · B\'', 'A · B', '(A · B)\''],
+        ans: 1,
+        exp: 'De Morgan\'s second law states that the complement of a sum equals the product of the complements: (A + B)\' = A\' · B\'.'
+      },
+      {
+        q: '5. In a 4-variable Karnaugh Map (K-Map), forming a "Quad" (group of 4 adjacent 1s) eliminates how many variables?',
+        options: ['1 variable', '2 variables', '3 variables', '4 variables'],
+        ans: 1,
+        exp: 'A group of 2ⁿ cells eliminates n variables. For a Quad, 4 = 2², so 2 variables are eliminated.'
+      },
+      {
+        q: '6. How many select lines are required for a 16 : 1 Multiplexer (MUX)?',
+        options: ['2', '3', '4', '8'],
+        ans: 2,
+        exp: 'Since 2ⁿ = 16 inputs, n = 4 select lines are required.'
+      },
+      {
+        q: '7. Which condition causes the "Race Around Condition" in a level-triggered JK Flip-Flop?',
+        options: ['J = 0, K = 0', 'J = 0, K = 1', 'J = 1, K = 0', 'J = 1, K = 1 with long clock pulse'],
+        ans: 3,
+        exp: 'When J = 1 and K = 1, the output toggles continuously if the clock pulse width exceeds the propagation delay of the flip-flop.'
+      },
+      {
+        q: '8. Which CPU register always holds the memory address of the NEXT instruction to be fetched?',
+        options: ['Instruction Register (IR)', 'Program Counter (PC)', 'Accumulator (AC)', 'Data Register (DR)'],
+        ans: 1,
+        exp: 'The Program Counter (PC) stores the address of the next instruction and increments automatically during the Fetch phase.'
+      },
+      {
+        q: '9. What is the primary architectural difference between Harvard and Von Neumann architectures?',
+        options: [
+          'Harvard uses vacuum tubes while Von Neumann uses transistors',
+          'Harvard has separate memories and buses for instructions and data',
+          'Von Neumann does not have an ALU',
+          'Harvard cannot execute conditional branches'
+        ],
+        ans: 1,
+        exp: 'Harvard architecture separates instruction memory/bus from data memory/bus, eliminating the Von Neumann bottleneck.'
+      },
+      {
+        q: '10. An instruction is stored at location 300 (1 word) with address field = 450. What is the Effective Address in PC-Relative Addressing Mode?',
+        options: ['450', '750', '751', '301'],
+        ans: 2,
+        exp: 'After fetching the 1-word instruction at 300, PC increments to 301. Effective Address = PC + Address = 301 + 450 = 751.'
+      },
+      {
+        q: '11. Which addressing mode requires NO memory reference to fetch the operand because the operand itself is inside the instruction?',
+        options: ['Direct Addressing', 'Indirect Addressing', 'Immediate Addressing', 'Indexed Addressing'],
+        ans: 2,
+        exp: 'In Immediate Addressing Mode, the operand constant is specified directly within the instruction bits.'
+      },
+      {
+        q: '12. Convert the infix expression (A + B) * (C - D) into Reverse Polish Notation (Postfix):',
+        options: ['A B + C D - *', '* + A B - C D', 'A B C D + - *', 'A + B * C - D'],
+        ans: 0,
+        exp: '(A + B) becomes A B +, (C - D) becomes C D -, and multiplying them yields A B + C D - *.'
+      },
+      {
+        q: '13. Which of the following is a core characteristic of RISC processors?',
+        options: [
+          'Variable-length instructions',
+          'Microprogrammed control unit',
+          'Only LOAD and STORE instructions access main memory',
+          'Small number of general-purpose registers'
+        ],
+        ans: 2,
+        exp: 'RISC uses a Load/Store architecture where all ALU operations happen between CPU registers.'
+      },
+      {
+        q: '14. A 5-stage pipeline has a clock period of 10 ns. How much time is needed to execute 20 instructions?',
+        options: ['200 ns', '240 ns', '250 ns', '1000 ns'],
+        ans: 1,
+        exp: 'T_pipe = (k + n - 1) × tp = (5 + 20 - 1) × 10 ns = 24 × 10 ns = 240 ns.'
+      },
+      {
+        q: '15. Which pipeline hazard occurs when a conditional branch instruction alters the Program Counter before the target is known?',
+        options: ['Structural Hazard', 'Data Hazard', 'Control Hazard', 'Memory Hazard'],
+        ans: 2,
+        exp: 'Control Hazards (Branch Hazards) arise from branch/jump instructions that change the sequential flow of execution.'
+      },
+      {
+        q: '16. How many 256 × 8 RAM chips are required to build a 4096-byte (4 KB) memory?',
+        options: ['8', '12', '16', '32'],
+        ans: 2,
+        exp: 'Number of chips = 4096 / 256 = 16 chips.'
+      },
+      {
+        q: '17. Which type of RAM uses flip-flops and does NOT require periodic refreshing?',
+        options: ['DRAM', 'SRAM', 'SDRAM', 'DDR4'],
+        ans: 1,
+        exp: 'Static RAM (SRAM) stores bits in bistable flip-flops, making it faster and free from refresh cycles.'
+      },
+      {
+        q: '18. If Cache access time = 5 ns, Main Memory access time = 85 ns, and Hit Ratio = 0.80, what is the hierarchical Average Access Time?',
+        options: ['17 ns', '22 ns', '45 ns', '73 ns'],
+        ans: 1,
+        exp: 'T_avg = Tc + (1 - h) × Tm = 5 + (0.20 × 85) = 5 + 17 = 22 ns.'
+      },
+      {
+        q: '19. Which hardware component translates Virtual Page Numbers into Physical Frame Numbers at high speed?',
+        options: ['ALU', 'TLB (Translation Lookaside Buffer)', 'DMA Controller', 'Stack Pointer'],
+        ans: 1,
+        exp: 'The TLB is a fast associative cache that stores recent Page Table entries to speed up virtual-to-physical address translation.'
+      },
+      {
+        q: '20. During a DMA transfer, which signal does the CPU send to inform the DMA controller that it has relinquished control of the system buses?',
+        options: ['BR (Bus Request)', 'BG (Bus Grant)', 'INTR (Interrupt Request)', 'HOLD'],
+        ans: 1,
+        exp: 'The DMA controller asserts BR (Bus Request), and the CPU responds with BG (Bus Grant) after placing its bus lines in high-impedance state.'
+      }
+    ];
+
+    // ===========================================================
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // ===========================================================
+    const STORAGE_KEY_TOPICS = 'bca_ca1002_completed_topics_v1';
+    const STORAGE_KEY_CHECKLIST = 'bca_ca1002_checklist_v1';
+
+    let state = {
+      completedTopics: JSON.parse(localStorage.getItem(STORAGE_KEY_TOPICS) || '[]'),
+      completedChecklist: JSON.parse(localStorage.getItem(STORAGE_KEY_CHECKLIST) || '[]'),
+      searchQuery: '',
+      selectedUnit: 'all',
+      revisionMode: false,
+      activeTab: 'syllabus',
+      quizAnswers: {},
+      quizSubmitted: false
+    };
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_TOPICS, JSON.stringify(state.completedTopics));
+      localStorage.setItem(STORAGE_KEY_CHECKLIST, JSON.stringify(state.completedChecklist));
+      updateProgressUI();
+    }
+
+    // ===========================================================
+    // 5. RENDER SYLLABUS & SIDEBAR TREE
+    // ===========================================================
+    function renderSidebarTree() {
+      const container = document.getElementById('sidebarUnitList');
+      container.innerHTML = SYLLABUS_DATA.map(unit => {
+        const unitTopicIds = unit.topics.map(t => t.id);
+        const doneCount = unitTopicIds.filter(id => state.completedTopics.includes(id)).length;
+        return `
+          <div class="rounded-xl bg-[#0b0f19] border border-[#1e293b] overflow-hidden">
+            <button onclick="toggleSidebarGroup('${unit.id}')" class="w-full px-3 py-2.5 flex items-center justify-between text-left hover:bg-[#161f33] transition">
+              <div>
+                <span class="text-[11px] font-mono font-bold text-sky-400 uppercase">${unit.unitNumber}</span>
+                <p class="text-xs font-semibold text-slate-200 line-clamp-1">${unit.title}</p>
+              </div>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#111827] text-slate-400">${doneCount}/${unit.topics.length}</span>
+            </button>
+            <div id="sb-group-${unit.id}" class="px-2 pb-2 space-y-1 border-t border-[#1e293b]/70 pt-1.5">
+              ${unit.topics.map(topic => {
+                const isDone = state.completedTopics.includes(topic.id);
+                return `
+                  <a href="#${topic.id}" onclick="jumpToTopic('${topic.id}')" class="flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs text-slate-300 hover:bg-[#161f33] hover:text-sky-300 transition">
+                    <span class="w-2 h-2 rounded-full shrink-0 ${isDone ? 'bg-emerald-400' : (topic.importance === 'Very Important' ? 'bg-amber-400' : 'bg-slate-600')}"></span>
+                    <span class="truncate">${topic.title}</span>
+                  </a>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSidebarGroup(unitId) {
+      const el = document.getElementById(`sb-group-${unitId}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function jumpToTopic(topicId) {
+      switchTab('syllabus');
+      // Ensure filters don't hide the jumped topic
+      if (state.selectedUnit !== 'all') {
+        state.selectedUnit = 'all';
+        updateUnitPillsUI();
+      }
+      if (state.revisionMode) {
+        state.revisionMode = false;
+        updateRevisionUI();
+      }
+      renderSyllabus();
+      const card = document.getElementById(topicId);
+      if (card) {
+        const body = card.querySelector('.topic-content-collapse');
+        if (body && body.classList.contains('hidden')) {
+          body.classList.remove('hidden');
+        }
+        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+      }
+      closeMobileSidebar();
+    }
+
+    function renderSyllabus() {
+      const container = document.getElementById('syllabusUnitsContainer');
+      const query = state.searchQuery.trim().toLowerCase();
+      let totalVisibleTopics = 0;
+
+      const html = SYLLABUS_DATA.map(unit => {
+        if (state.selectedUnit !== 'all' && state.selectedUnit !== unit.id) return '';
+
+        const filteredTopics = unit.topics.filter(topic => {
+          if (state.revisionMode && topic.importance !== 'Very Important') return false;
+          if (!query) return true;
+          const haystack = `${topic.title} ${topic.keywords} ${topic.definition} ${topic.hinglish} ${topic.examNotes}`.toLowerCase();
+          return haystack.includes(query);
+        });
+
+        if (filteredTopics.length === 0) return '';
+        totalVisibleTopics += filteredTopics.length;
+
+        const doneInUnit = unit.topics.filter(t => state.completedTopics.includes(t.id)).length;
+
+        return `
+          <div class="unit-section bg-[#111827]/70 border border-[#1e293b] rounded-2xl p-4 sm:p-6">
+            <!-- Unit Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 mb-5 border-b border-[#1e293b]">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 text-xs font-mono font-bold uppercase bg-sky-500/15 text-sky-400 border border-sky-500/30 rounded-md">${unit.unitNumber}</span>
+                  <span class="text-xs font-mono text-slate-400">${doneInUnit} of ${unit.topics.length} Topics Completed</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white mt-1.5">${unit.title}</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-0.5">${unit.subtitle}</p>
+              </div>
+            </div>
+
+            <!-- Topics List -->
+            <div class="space-y-4">
+              ${filteredTopics.map((topic, idx) => renderTopicCard(topic, idx)).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = html;
+      document.getElementById('noResultsState').classList.toggle('hidden', totalVisibleTopics > 0);
+    }
+
+    function renderTopicCard(topic) {
+      const isDone = state.completedTopics.includes(topic.id);
+      const badgeStyle = topic.importance === 'Very Important'
+        ? 'bg-amber-500/15 text-amber-300 border-amber-500/40'
+        : 'bg-sky-500/15 text-sky-300 border-sky-500/30';
+
+      return `
+        <article id="${topic.id}" class="topic-card scroll-mt-32 bg-[#0b0f19] border ${isDone ? 'border-emerald-500/40' : 'border-[#1e293b]'} rounded-xl overflow-hidden transition">
+          <!-- Topic Card Top Bar -->
+          <div class="p-4 sm:p-5 flex items-start sm:items-center justify-between gap-3 bg-[#111827] border-b border-[#1e293b]">
+            <div class="flex items-start gap-3 flex-1 min-w-0">
+              <input type="checkbox" id="chk-${topic.id}" ${isDone ? 'checked' : ''} onchange="toggleTopicComplete('${topic.id}')" aria-label="Mark ${topic.title} as completed" class="mt-1 sm:mt-0.5 w-5 h-5 rounded accent-emerald-500 cursor-pointer shrink-0" />
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap mb-1">
+                  <span class="px-2 py-0.5 text-[11px] font-mono font-semibold border rounded ${badgeStyle}">
+                    ${topic.importance === 'Very Important' ? '★ Very Important' : '● Important'}
+                  </span>
+                  ${isDone ? '<span class="px-2 py-0.5 text-[11px] font-mono font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 rounded">✓ Completed</span>' : ''}
+                </div>
+                <h3 onclick="toggleTopicBody('${topic.id}')" class="text-base sm:text-lg font-bold text-white hover:text-sky-400 cursor-pointer transition leading-snug">
+                  ${topic.title}
+                </h3>
+              </div>
+            </div>
+            <button onclick="toggleTopicBody('${topic.id}')" class="p-2 rounded-lg bg-[#0b0f19] border border-[#1e293b] text-slate-400 hover:text-white shrink-0 no-print" title="Expand or Collapse Topic">
+              <svg id="chev-${topic.id}" class="w-4 h-4 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+          </div>
+
+          <!-- Topic Expandable Body -->
+          <div id="body-${topic.id}" class="topic-content-collapse p-4 sm:p-6 space-y-5 text-sm sm:text-[15px] leading-relaxed text-slate-300">
+            
+            <!-- 1. Formal Definition -->
+            <div class="p-3.5 rounded-xl bg-[#111827] border-l-4 border-sky-400">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-sky-400 block mb-1">📖 University Definition</span>
+              <p class="text-slate-100 font-medium">${topic.definition}</p>
+            </div>
+
+            <!-- 2. Easy Hinglish Explanation -->
+            <div>
+              <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400 mb-1.5">💡 Easy Hinglish Explanation (Concept Samjho)</h4>
+              <p class="text-slate-300">${topic.hinglish}</p>
+            </div>
+
+            <!-- 3. Visual Diagram (SVG) -->
+            ${topic.diagram ? `
+              <div>
+                <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 mb-2">📊 Architecture / Logic Diagram (Draw this in Exam)</h4>
+                <div class="diagram-box">
+                  ${topic.diagram}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 4. Formulas / Key Rules -->
+            ${topic.formulas ? `
+              <div class="p-4 rounded-xl bg-[#111827] border border-[#1e293b]">
+                <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 mb-2">📐 Important Formulas & Rules</h4>
+                <ul class="space-y-1.5 font-mono text-xs sm:text-sm text-sky-200">
+                  ${topic.formulas.map(f => `<li class="flex items-start gap-2"><span class="text-sky-400">▸</span><span>${f}</span></li>`).join('')}
+                </ul>
+              </div>
+            ` : ''}
+
+            <!-- 5. Step-by-Step Solved Numerical -->
+            ${topic.numerical ? `
+              <div class="p-4 rounded-xl bg-sky-950/20 border border-sky-500/30">
+                <h4 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-300 mb-2">🧮 Solved Exam Numerical</h4>
+                <p class="font-semibold text-white mb-3">Problem: ${topic.numerical.problem}</p>
+                <div class="space-y-1.5 font-mono text-xs sm:text-sm text-slate-200 bg-[#0b0f19] p-3.5 rounded-lg border border-[#1e293b]">
+                  ${topic.numerical.steps.map(s => `<p>${s}</p>`).join('')}
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- 6. Comparison Table -->
+            ${topic.comparison ? `
+              <div class="overflow-x-auto rounded-xl border border-[#1e293b]">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-[#111827] border-b border-[#1e293b] text-sky-300 font-mono">
+                      ${topic.comparison.headers.map(h => `<th class="p-3 font-semibold">${h}</th>`).join('')}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[#1e293b]">
+                    ${topic.comparison.rows.map(row => `
+                      <tr class="hover:bg-[#111827]/60">
+                        ${row.map((cell, i) => `<td class="p-3 ${i === 0 ? 'font-semibold text-white' : 'text-slate-300'}">${cell}</td>`).join('')}
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            <!-- 7. Exam-Oriented Short Notes & Key Points -->
+            <div class="p-3.5 rounded-xl bg-amber-950/20 border border-amber-500/30 flex items-start gap-3">
+              <span class="text-amber-400 text-base mt-0.5">⚡</span>
+              <div class="text-xs sm:text-sm text-amber-100">
+                <strong class="text-amber-300">Exam Tip & Key Point to Remember:</strong> ${topic.examNotes}
+              </div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    // ===========================================================
+    // 6. INTERACTIVE CONTROLS (PROGRESS, SEARCH, REVISION, QUIZ)
+    // ===========================================================
+    function toggleTopicComplete(topicId) {
+      const idx = state.completedTopics.indexOf(topicId);
+      if (idx === -1) {
+        state.completedTopics.push(topicId);
+      } else {
+        state.completedTopics.splice(idx, 1);
+      }
+      saveState();
+      renderSidebarTree();
+      renderSyllabus();
+    }
+
+    function toggleTopicBody(topicId) {
+      const body = document.getElementById(`body-${topicId}`);
+      const chev = document.getElementById(`chev-${topicId}`);
+      if (body) body.classList.toggle('hidden');
+      if (chev) chev.classList.toggle('rotate-180');
+    }
+
+    function updateProgressUI() {
+      const totalTopics = SYLLABUS_DATA.reduce((acc, u) => acc + u.topics.length, 0);
+      const doneCount = state.completedTopics.length;
+      const pct = totalTopics === 0 ? 0 : Math.round((doneCount / totalTopics) * 100);
+
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('globalProgressText').textContent = `${pct}% (${doneCount}/${totalTopics})`;
+
+      const veryImp = SYLLABUS_DATA.reduce((acc, u) => acc + u.topics.filter(t => t.importance === 'Very Important').length, 0);
+      document.getElementById('veryImpCount').textContent = veryImp;
+    }
+
+    function updateUnitPillsUI() {
+      document.querySelectorAll('.unit-pill').forEach(btn => {
+        const isSelected = btn.dataset.unit === state.selectedUnit;
+        btn.className = isSelected
+          ? 'unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-500 text-slate-950 transition'
+          : 'unit-pill px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] hover:border-sky-400/50 transition';
+      });
+    }
+
+    function updateRevisionUI() {
+      const btn = document.getElementById('revisionModeBtn');
+      const dot = document.getElementById('revDot');
+      const banner = document.getElementById('revisionBanner');
+      if (state.revisionMode) {
+        btn.classList.add('border-amber-400', 'bg-amber-500/15', 'text-amber-300');
+        dot.classList.replace('bg-slate-500', 'bg-amber-400');
+        banner.classList.remove('hidden');
+      } else {
+        btn.classList.remove('border-amber-400', 'bg-amber-500/15', 'text-amber-300');
+        dot.classList.replace('bg-amber-400', 'bg-slate-500');
+        banner.classList.add('hidden');
+      }
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition'
+          : 'nav-tab-btn w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-300 hover:bg-[#161f33] border border-transparent transition';
+      });
+
+      document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'mobile-tab-btn py-2.5 px-2 rounded-lg text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30 text-center'
+          : 'mobile-tab-btn py-2.5 px-2 rounded-lg text-xs font-semibold bg-[#111827] text-slate-300 border border-[#1e293b] text-center';
+      });
+
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ===========================================================
+    // 7. CHECKLIST & PRACTICE QUIZ RENDERING
+    // ===========================================================
+    function renderChecklist() {
+      const container = document.getElementById('lastMinuteChecklist');
+      container.innerHTML = CHECKLIST_ITEMS.map((item, idx) => {
+        const checked = state.completedChecklist.includes(idx);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl bg-[#0b0f19] border ${checked ? 'border-emerald-500/40' : 'border-[#1e293b]'} cursor-pointer hover:border-sky-500/40 transition">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleChecklist(${idx})" class="mt-0.5 w-4 h-4 rounded accent-emerald-500 shrink-0" />
+            <span class="text-xs sm:text-sm ${checked ? 'line-through text-slate-500' : 'text-slate-200'}">${item}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('checklistProgress').textContent = `${state.completedChecklist.length}/${CHECKLIST_ITEMS.length} Done`;
+    }
+
+    function toggleChecklist(idx) {
+      const pos = state.completedChecklist.indexOf(idx);
+      if (pos === -1) state.completedChecklist.push(idx);
+      else state.completedChecklist.splice(pos, 1);
+      saveState();
+      renderChecklist();
+    }
+
+    function renderQuiz() {
+      const list = document.getElementById('quizQuestionsList');
+      list.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const userChoice = state.quizAnswers[qIdx];
+        return `
+          <div class="bg-[#111827] border border-[#1e293b] rounded-2xl p-5">
+            <p class="font-bold text-white text-sm sm:text-base mb-3">${item.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.options.map((opt, oIdx) => {
+                let btnClass = 'bg-[#0b0f19] border-[#1e293b] text-slate-300 hover:border-sky-400/50';
+                if (state.quizSubmitted) {
+                  if (oIdx === item.ans) {
+                    btnClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-semibold';
+                  } else if (userChoice === oIdx && oIdx !== item.ans) {
+                    btnClass = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                  }
+                } else if (userChoice === oIdx) {
+                  btnClass = 'bg-sky-500/20 border-sky-400 text-sky-200 font-semibold';
+                }
+                return `
+                  <button onclick="selectQuizOption(${qIdx}, ${oIdx})" ${state.quizSubmitted ? 'disabled' : ''} class="text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-center gap-2.5 ${btnClass}">
+                    <span class="font-mono font-bold text-xs px-1.5 py-0.5 rounded bg-[#161f33]">${String.fromCharCode(65 + oIdx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${state.quizSubmitted ? `
+              <div class="mt-3 p-3 rounded-xl bg-[#0b0f19] border border-sky-500/30 text-xs sm:text-sm text-slate-300">
+                <strong class="text-sky-400">Explanation:</strong> ${item.exp}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectQuizOption(qIdx, oIdx) {
+      if (state.quizSubmitted) return;
+      state.quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    // ===========================================================
+    // 8. MOBILE DRAWER & EVENT LISTENERS
+    // ===========================================================
+    const sidebarDrawer = document.getElementById('sidebarDrawer');
+    const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+
+    function openMobileSidebar() {
+      sidebarDrawer.classList.remove('-translate-x-full');
+      sidebarBackdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      sidebarDrawer.classList.add('-translate-x-full');
+      sidebarBackdrop.classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+
+    // Tab Navigation
+    document.querySelectorAll('.nav-tab-btn, .mobile-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Search Input
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      if (state.activeTab !== 'syllabus') switchTab('syllabus');
+      renderSyllabus();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderSyllabus();
+    });
+
+    // Unit Pills
+    document.querySelectorAll('.unit-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedUnit = btn.dataset.unit;
+        updateUnitPillsUI();
+        renderSyllabus();
+      });
+    });
+
+    // Revision Mode
+    document.getElementById('revisionModeBtn').addEventListener('click', () => {
+      state.revisionMode = !state.revisionMode;
+      updateRevisionUI();
+      if (state.activeTab !== 'syllabus') switchTab('syllabus');
+      renderSyllabus();
+    });
+
+    document.getElementById('disableRevisionBannerBtn').addEventListener('click', () => {
+      state.revisionMode = false;
+      updateRevisionUI();
+      renderSyllabus();
+    });
+
+    // Reset Filters
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      searchInput.value = '';
+      state.searchQuery = '';
+      state.selectedUnit = 'all';
+      state.revisionMode = false;
+      clearSearchBtn.classList.add('hidden');
+      updateUnitPillsUI();
+      updateRevisionUI();
+      renderSyllabus();
+    });
+
+    // Expand / Collapse All Topics
+    document.getElementById('expandAllTopicsBtn').addEventListener('click', () => {
+      document.querySelectorAll('.topic-content-collapse').forEach(el => el.classList.remove('hidden'));
+    });
+    document.getElementById('collapseAllTopicsBtn').addEventListener('click', () => {
+      document.querySelectorAll('.topic-content-collapse').forEach(el => el.classList.add('hidden'));
+    });
+
+    // Collapse / Expand All Sidebar Units
+    let sidebarCollapsed = false;
+    document.getElementById('toggleAllUnitsBtn').addEventListener('click', (e) => {
+      sidebarCollapsed = !sidebarCollapsed;
+      e.target.textContent = sidebarCollapsed ? 'Expand All' : 'Collapse All';
+      SYLLABUS_DATA.forEach(u => {
+        const el = document.getElementById(`sb-group-${u.id}`);
+        if (el) el.classList.toggle('hidden', sidebarCollapsed);
+      });
+    });
+
+    // Reset Progress (Inline UI confirmation without confirm())
+    let resetConfirmPending = false;
+    document.getElementById('resetProgressBtn').addEventListener('click', (e) => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        e.target.textContent = 'Click again to confirm reset';
+        e.target.classList.add('text-rose-400', 'font-bold');
+        setTimeout(() => {
+          resetConfirmPending = false;
+          e.target.textContent = 'Reset Progress';
+          e.target.classList.remove('text-rose-400', 'font-bold');
+        }, 3500);
+      } else {
+        state.completedTopics = [];
+        state.completedChecklist = [];
+        resetConfirmPending = false;
+        e.target.textContent = 'Reset Progress';
+        saveState();
+        renderSidebarTree();
+        renderSyllabus();
+        renderChecklist();
+      }
+    });
+
+    // Quiz Submit & Reset
+    document.getElementById('submitQuizBtn').addEventListener('click', () => {
+      state.quizSubmitted = true;
+      let score = 0;
+      QUIZ_QUESTIONS.forEach((q, idx) => {
+        if (state.quizAnswers[idx] === q.ans) score++;
+      });
+      const pct = Math.round((score / QUIZ_QUESTIONS.length) * 100);
+      const scoreCard = document.getElementById('quizScoreCard');
+      scoreCard.classList.remove('hidden');
+      document.getElementById('quizScoreTitle').textContent = `You scored ${score} / ${QUIZ_QUESTIONS.length} (${pct}%)`;
+      document.getElementById('quizScoreFeedback').textContent =
+        pct >= 80 ? 'Zabardast! Aapki exam taiyari solid hai. Bas diagrams ek baar revise kar lo.' :
+        pct >= 50 ? 'Accha effort! Neeche diye explanations padho aur weak topics ko Syllabus tab mein revise karo.' :
+        'Chinta mat karo—neeche har question ka explanation dekho aur Very Important topics complete karo!';
+      renderQuiz();
+    });
+
+    document.getElementById('resetQuizBtn').addEventListener('click', () => {
+      state.quizAnswers = {};
+      state.quizSubmitted = false;
+      document.getElementById('quizScoreCard').classList.add('hidden');
+      renderQuiz();
+    });
+
+    // Deploy Modal
+    const deployModal = document.getElementById('deployModal');
+    document.getElementById('deployModalBtn').addEventListener('click', () => {
+      deployModal.classList.remove('hidden');
+      deployModal.classList.add('flex');
+    });
+    document.getElementById('closeDeployModalBtn').addEventListener('click', () => {
+      deployModal.classList.add('hidden');
+      deployModal.classList.remove('flex');
+    });
+    deployModal.addEventListener('click', (e) => {
+      if (e.target === deployModal) {
+        deployModal.classList.add('hidden');
+        deployModal.classList.remove('flex');
+      }
+    });
+
+    // Initialize Application
+    window.addEventListener('DOMContentLoaded', () => {
+      updateProgressUI();
+      renderSidebarTree();
+      renderSyllabus();
+      renderChecklist();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>
